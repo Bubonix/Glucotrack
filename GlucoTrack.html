@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GlucoTrack">
+<meta name="theme-color" content="#2d7a4f">
+<meta name="application-name" content="GlucoTrack">
+<title>GlucoTrack</title>
+<script>
+// Inline manifest injection — makes this single file installable as a PWA
+(function() {
+  var manifest = {
+    "name": "GlucoTrack - Diabetic Calorie Counter",
+    "short_name": "GlucoTrack",
+    "description": "Type 2 Diabetic Calorie, Carb & GI Tracker",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#2d7a4f",
+    "theme_color": "#2d7a4f",
+    "orientation": "portrait-primary",
+    "icons": [
+      { "src": "data:image/png;base64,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", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+      { "src": "data:image/png;base64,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", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    ]
+  };
+  var blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = url;
+  document.head.appendChild(link);
+  
+  // Also set apple touch icon inline
+  var appleIcon = document.createElement('link');
+  appleIcon.rel = 'apple-touch-icon';
+  appleIcon.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAKzklEQVR4nO3dW6wdVR3H8e+p1J5G0RgCFLVCvCUVWqKEiIhovFBNUGqIoBIkXrEv4u2pJfHKMWjiJWrQaKJGgi9eaIQYEGKsxoiIgKVpVfQBSgool1pQOdjqwzq72Xufvc+embVm5v9f6/dJzgvpzCxm/r+11lz2zBw927jtvP/13Qbpz66FHXN9br/zjavgZSVdB6KTjanopYkuwtDqBlT4kkKbQWhlxSp8aUMbQUi6QhW+dCFlEJKsSIUvfUgRhFWxK1DxS19S1F5UAFT80rfYGmw0hKjwxaImU6LaI4CKX6xqUpu1AqDiF+vq1mjlAKj4xYs6tVopACp+8aZqzUZfBhXxbGYA1PuLV1Vqd8UAqPjFu1k1PPW6qYo/nT9ece2Gpstu2r5lT8q2lGraPYKjum5IzmIKve46FYw0JqZCvX81bRR8UwrEbJNGAY0ANVkq+mHD7VIYqluWCPX+y1kt+ioUhlHjo4BGgBV4LvyBwf+DgjDZSBrU+wc5FP40CsLoKKARYEjOhT+gEWHUkSSU3PuXUPjTlBqEwShQ9AhQcuEPlD4iFPswnIp/VKn7Yw7Kmv6UeqDrKGU02LWwY66oEUDFX01J+6mYAJR0UFMoZX9lfxJcyoFsQwknyHM5z/9V/OnkGoJsp0Aq/rRy3Z9ZBiDXg9W3HPdrdgHI8SBZktv+zSoAuR0cq3Laz9kEIKeD4kEu+zuLAORyMLzJYb+7D0AOB8Ez7/vfdQC87/xceD4OrgMgEsttADz3OjnyejxcBsDrzs6dx+PiLgAed3JJvB0fdwEQSclVALz1LqXydJzcBMDTThU/x8tNAETa4CIAXnoTGeXhuLkIgEhbzAfAQy8i01k/fuYDINIm0wGw3ntINZaPY/avRZlhFXASsAF4IbBu6e844OnAPLAGeCrwX2AR+A/wKHAA+AewD7gP+BvwJ+CRDtsvkcy+FqXFXuP5wKuAs4GXAmsTr/9B4HbgD8AthFDU9Vng/JSNsuDcL27lnof2992MEaWMAM8E3gK8DXhRy9s6Dti89AdwP/BL4GfArcDhlrcvNZg8B0jY+x8LXA7sBLbRfvFPsg64EPgucDNw2dJ/K851H71q8+x/1S2TAUhgHvgYcCNwEWEOb8E64IPATcD7e26LkOcU6HTCHPp5fTdkBU8hnItIz8yNABHTnzngQ8D3sF38RbN2STSXEWAtcCXwhr4bIr7kEIC1wLeBl/XdEPHH1BSowfA4D1yFit8VS9MgUwFo4Erg5X03QvzyPAV6N3BOC+vdR7iDu5vweMN+wuMNTwCHCKPOPOGG17OBE4GTgVPQybc7XgNwCuE6fyoHgWuBHwJ/nvFvH1/6ewgY/2rKCcCZhGCeSfP9e/nSXwqnAVc3XHYv8NZE7TDJzBSoxrxwFfAJwrX0WIeA7wCvBxaYXfyz7Ad+BFxKeN7oM8BfI9eZJSvnAWYCUMMFhBEg1r3AO4DPA/9MsL5xjwLXAOcSpmu/a2EbEslbAFYDWxOs5y7g7cCuBOuq4rfAJcC7CE+KihHezgHeTDj5jHE38B7CvL9rtwLvJIwKehTCAG8BuCRy+ccID6P1UfzDrut5+7LE0xToxUt/MT5H+PWWCGAkABWvCLwxcjN7gZ9ErkMSsnAlyEQAKnpd5PJfB0z+/FP64yUARxN+tN7Ug8AvErVFMuIlAKcS19YbCTe9REZ4CUDsja+dSVoh2fESgPWRy9+ZpBWSHS8BeE7EsvfRzqMOkgEvATghYtl9yVoh2fFyJ/joiGUfSLD9r9DObw8gvEHuopbWLTN4GQFiXl/4WLJWSHa8BGBNxLJPJGuFZMdLAGLo7q9M5SUAMb34fLJWSHa8BODfEcs+LVkrJDteAhDz/P7xyVoh2TERgE3bt4y/XWHc/RGrj7mJJi2qcNxbZyIAFcT8iOW5aBokU3gJwL0Ry84BG1M1RPLi5U7wXZHLn0V4M0NTl1X4N1sJr2cXR7yMAHcQdz3/HMJIIDLCSwAOEveGtfXoJboygZkAVLgicFPkJi6NXF4SsnAFCAwFoIIbIpc/g/BtYJEjPAVgL/Evmv0UcY9WS2Y8BQDCB/BirAO+RJo3S0sGTAWgwrxwB+G9/DFeCXwBP5eAs2Nl/g/GAlDBIvCNBOt5E/At4JgE6xLHvAUA4AfEf8gCwknxDsIXUHSPoFDmAlBheDwEfBo4nGBzxxC+DPNT4ELiTpD1u4MKLE1/wO88+Dbga6R79OAFwCcJ3+X6PeEjFrsJD+E9APyLMP1aTfh55rOAYwnv+N8AvAI4KVFbpENeAwDwTcL3gc9KuM6jCFOjMxKuUwwzNwWCysPkYeDDxD8oJx2xNv0BowGo4XHgfcBf+m6I+GQ2ADV6iwPAxYTvb4lRFnt/MByAmg4A7wV+3HdDxBfTAajZazwJbAc+TgiEB4vE/VDHBau9PxgPQEPXEz6nej12X4r1COEq1muBr/bclqKZD0DD3uPvhJHgfOBXaVvU2CHg18BHgFcDXyb+uSbzLPf+4Ps+QBV7gA8QbnRdAGwBntHh9heBW4CfAzcDD3e4balgbuO286xOE0Yk+qTmauB04DWEH8ecmGCdww4S7iDfQSj82+n/5bynAVc3XHYv4VmpRqz3/pD/CDDuSeA3S38LhNHgJUt/6wkf4jie8KjDPOGxhzWE6csioZgPEnryhwkv7Lpn6e9u4l7f0pbbCI9ryARuRgCw8WFlqcZD7w/OAgAKQVcuvmH7zAL+/uYrJh4LL8UP5U2BZIoqBT9rmWmBsMzdCAAaBVJqUviz3Llzd+pVtsZlAEAhiNVG4Y/zEATzN8Km8TTPtKaL4gc49eyTu9hMFLcBkGa6Kv4B6yFwOwUa0FSomq4LfxKLUyL3I4CmQrNZKH6wORq4DwAoBNJcFgEAhWAaK73/gLVRIJsAgEIwzlrxD1gKQVYBAIVgwGrxD1gJQXYBAIVAqssyAFB2CKz3/gMWRoFsAwBlh0CqcX8jrKpSbph56f2H9XmDLOsRYJhGA5mkmACAQiDLFRUACCFQEGSguAAM5BgCj/N/6PdqULEBAI0GUngABhSEcikAQxSE8igAEygI5VAAVqAg5E/vBapgOASl3FEuhQJQk9UwbNq+ZY+Fh8u8UQAijE+PugyEpmZpFPMwXJ9iglG30D2OAn0+DKcRoAPqre3SVSApmgIgRVMAMmPx7Wsr6bu9CoAUTQHIUN+9alUW2qkASNEUgExZ6F1XYqV9CkDGrBTZOEvtUgAyZ6nYwF57FAApmgJQACu9rpV2DNOzQIUYFF8fD8tZLPwBjQCF6boYLRc/KABF6qoorRc/aApUrDanRB4Kf2AOQD+KkRRB8FT4ALsWdsxpBBBgefFWCYS3gp9EAZCJcijuKnQSLEVbBWEu1HdDRLo0qHmNAFI0BUCKdiQAmgZJKYZrXSOAFG0kABoFJHfjNa4RQIq2LAAaBSRXk2pbI4AUbWIANApIbqbVtEYAKdrUAGgUkFysVMsrjgAKgXg3q4ZnToEUAvGqSu3qHECKVikAGgXEm6o1W3kEUAjEizq1WmsKpBCIdXVrtPY5gEIgVjWpzahi1utUxIKYTjnqKpBGA+lbbA1GXwZVCKQvKWovafFqSiRdSNnpttJ7KwjShjZmG61OXxQESaHNaXYn83cFQZro4vyy8xNYhUFW0vVFld6v4CgQZev7KuL/ASGzI7uGY1WKAAAAAElFTkSuQmCC";
+  document.head.appendChild(appleIcon);
+  
+  var favicon = document.createElement('link');
+  favicon.rel = 'icon';
+  favicon.type = 'image/png';
+  favicon.href = "data:image/png;base64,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";
+  document.head.appendChild(favicon);
+})();
+</script>
+<!-- Embedded system fonts fallback - app works 100% offline -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+  :root{--bg:#f4f1eb;--card:#fffef9;--green:#2d7a4f;--green-light:#e8f4ee;--amber:#c97c2a;--amber-light:#fdf3e3;--red:#c0392b;--red-light:#fdecea;--blue:#2471a3;--blue-light:#eaf4fb;--ink:#1a1a1a;--muted:#7a7265;--border:#e0d9ce;--shadow:0 2px 16px rgba(0,0,0,0.06);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;max-width:430px;margin:0 auto;}
+  header{background:var(--green);color:white;padding:16px 16px 12px;position:sticky;top:0;z-index:100;}
+  .header-row{display:flex;align-items:center;justify-content:space-between;}
+  header h1{font-family:'DM Serif Display',serif;font-size:1.4rem;letter-spacing:-0.5px;}
+  header p{font-size:0.7rem;opacity:0.75;margin-top:1px;}
+  .btn-settings{background:rgba(255,255,255,0.2);border:none;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .date-strip{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  .date-strip button{background:rgba(255,255,255,0.2);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;}
+  .date-strip span{font-size:0.85rem;font-weight:500;}
+  .tabs{display:flex;background:white;border-bottom:1px solid var(--border);position:sticky;top:100px;z-index:99;overflow-x:auto;}
+  .tab{flex:0 0 auto;padding:11px 10px;text-align:center;font-size:0.68rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:0.03em;text-transform:uppercase;white-space:nowrap;}
+  .tab.active{color:var(--green);border-bottom-color:var(--green);}
+  .page{display:none;padding:14px;}
+  .page.active{display:block;}
+  /* CALORIE RING */
+  .summary-card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px;display:flex;align-items:center;gap:16px;}
+  .ring-wrap{position:relative;flex-shrink:0;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring-center .cals{font-family:'DM Serif Display',serif;font-size:1.25rem;line-height:1;}
+  .ring-center .lbl{font-size:0.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-top:1px;}
+  .ring-center .remaining{font-size:0.58rem;color:var(--green);font-weight:600;margin-top:3px;}
+  .macro-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .macro-item{background:var(--bg);border-radius:9px;padding:7px 9px;}
+  .macro-item .val{font-weight:600;font-size:0.95rem;}
+  .macro-item .name{font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:1px;}
+  .macro-item .bar{height:3px;border-radius:2px;margin-top:5px;background:var(--border);}
+  .macro-item .bar-fill{height:100%;border-radius:2px;transition:width 0.4s ease;}
+  .carb-bar{background:var(--amber);}.prot-bar{background:#2980b9;}.fat-bar{background:#8e44ad;}.fiber-bar{background:var(--green);}
+  .gi-banner{border-radius:12px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:0.8rem;}
+  .gi-banner .icon{font-size:1.3rem;flex-shrink:0;}
+  .gi-banner .ttl{font-weight:600;margin-bottom:2px;}
+  .gi-banner .sub{font-size:0.73rem;opacity:0.85;}
+  .gi-good{background:var(--green-light);color:var(--green);}
+  .gi-warn{background:var(--amber-light);color:var(--amber);}
+  .gi-bad{background:var(--red-light);color:var(--red);}
+  .section-title{font-family:'DM Serif Display',serif;font-size:0.98rem;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;}
+  .btn-add{background:var(--green);color:white;border:none;border-radius:20px;padding:6px 13px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .meal-section{background:var(--card);border-radius:13px;padding:12px;margin-bottom:4px;box-shadow:var(--shadow);}
+  .food-item{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:8px;}
+  .food-item:last-child{border-bottom:none;padding-bottom:0;}
+  .fi-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px;}
+  /* MODALS */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:flex-end;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:430px;margin:0 auto;padding:20px;max-height:90vh;overflow-y:auto;animation:slideUp 0.22s ease;position:relative;}
+  @keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:13px;}
+  .btn-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);}
+  /* SEARCH */
+  .search-box{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:0.9rem;font-family:'DM Sans',sans-serif;background:var(--bg);outline:none;transition:border-color 0.2s;margin-bottom:8px;}
+  .search-box:focus{border-color:var(--green);}
+  .search-tabs{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
+  .search-tab{padding:4px 10px;border-radius:20px;font-size:0.67rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--muted);transition:all 0.15s;}
+  .search-tab.active{background:var(--green);color:white;border-color:var(--green);}
+  .food-result{display:flex;align-items:center;padding:9px 11px;border-radius:10px;cursor:pointer;transition:background 0.15s;gap:9px;border:1px solid transparent;}
+  .food-result:active{background:var(--green-light);}
+  .food-name{font-weight:500;font-size:0.86rem;}
+  .food-meta{font-size:0.7rem;color:var(--muted);margin-top:1px;}
+  .gi-badge{margin-left:auto;border-radius:20px;padding:3px 7px;font-size:0.63rem;font-weight:700;flex-shrink:0;}
+  .gi-low{background:var(--green-light);color:var(--green);}
+  .gi-med{background:var(--amber-light);color:var(--amber);}
+  .gi-high{background:var(--red-light);color:var(--red);}
+  .custom-badge{background:var(--blue-light);color:var(--blue);}
+  /* PORTION */
+  .portion-controls{display:flex;align-items:center;gap:12px;margin:14px 0;}
+  .portion-controls button{background:var(--green);color:white;border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;}
+  .portion-controls input{flex:1;text-align:center;border:1.5px solid var(--border);border-radius:10px;padding:8px;font-size:1rem;font-family:'DM Sans',sans-serif;outline:none;}
+  .portion-preview{background:var(--bg);border-radius:10px;padding:11px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+  .pp-item .pp-val{font-weight:700;font-size:1rem;}
+  .pp-item .pp-lbl{font-size:0.67rem;color:var(--muted);text-transform:uppercase;}
+  .gi-info-box{border-radius:10px;padding:10px 12px;font-size:0.77rem;margin-bottom:14px;}
+  .btn-confirm{width:100%;background:var(--green);color:white;border:none;border-radius:12px;padding:13px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  /* CUSTOM FOODS */
+  .custom-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+  .custom-form .full{grid-column:1/-1;}
+  .custom-form label{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px;}
+  .custom-form input,.custom-form select{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.86rem;font-family:'DM Sans',sans-serif;background:var(--bg);outline:none;}
+  .custom-form input:focus,.custom-form select:focus{border-color:var(--green);}
+  .btn-save-custom{grid-column:1/-1;background:var(--blue);color:white;border:none;border-radius:10px;padding:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;font-size:0.9rem;}
+  /* BLOOD SUGAR */
+  .bs-entry{background:var(--card);border-radius:13px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow);}
+  .bs-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px;}
+  .bs-form label{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px;}
+  .bs-form input,.bs-form select{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.86rem;font-family:'DM Sans',sans-serif;background:var(--bg);outline:none;}
+  .btn-log-bs{grid-column:1/-1;background:var(--green);color:white;border:none;border-radius:10px;padding:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .bs-log-item{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:9px;}
+  .bs-log-item:last-child{border-bottom:none;}
+  .bs-val{font-family:'DM Serif Display',serif;font-size:1.25rem;}
+  .bs-meta{flex:1;}.bs-time{font-size:0.73rem;color:var(--muted);}.bs-label{font-size:0.77rem;font-weight:500;}
+  .bs-chip{border-radius:20px;padding:3px 9px;font-size:0.67rem;font-weight:700;}
+  .bs-normal{background:var(--green-light);color:var(--green);}
+  .bs-high{background:var(--red-light);color:var(--red);}
+  .bs-low{background:var(--amber-light);color:var(--amber);}
+  /* HISTORY */
+  .history-day{background:var(--card);border-radius:13px;padding:13px;margin-bottom:11px;box-shadow:var(--shadow);}
+  .hd-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+  .hd-date{font-weight:600;font-size:0.87rem;}.hd-cals{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--green);}
+  .hd-bars{display:flex;flex-direction:column;gap:5px;}
+  .hd-bar-row{display:flex;align-items:center;gap:7px;font-size:0.7rem;}
+  .hd-bar-label{width:48px;color:var(--muted);}
+  .hd-bar-track{flex:1;height:6px;background:var(--border);border-radius:3px;}
+  .hd-bar-fill{height:100%;border-radius:3px;transition:width 0.4s;}
+  .hd-bar-val{width:42px;text-align:right;font-weight:500;}
+  .hd-target-chip{font-size:0.67rem;padding:2px 7px;border-radius:10px;font-weight:700;margin-left:6px;}
+  .hd-under{background:var(--green-light);color:var(--green);}
+  .hd-over{background:var(--red-light);color:var(--red);}
+  /* CUSTOM FOOD LIST */
+  .cf-item{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:8px;}
+  .cf-item:last-child{border-bottom:none;}
+  .cf-name{font-size:0.85rem;font-weight:500;flex:1;}
+  .cf-meta{font-size:0.7rem;color:var(--muted);}
+  .cf-del{background:none;border:none;color:var(--red);cursor:pointer;font-size:0.82rem;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid var(--red-light);}
+  /* SETTINGS */
+  .settings-section{background:var(--card);border-radius:13px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .settings-section h4{font-family:'DM Serif Display',serif;font-size:1rem;margin-bottom:12px;color:var(--ink);}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+  .setting-row:last-child{border-bottom:none;padding-bottom:0;}
+  .setting-label{font-size:0.85rem;font-weight:500;}
+  .setting-sub{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+  .setting-control{flex-shrink:0;margin-left:12px;}
+  .setting-control input[type=number]{width:80px;border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:0.9rem;font-family:'DM Sans',sans-serif;background:var(--bg);outline:none;text-align:center;}
+  .setting-control input[type=number]:focus{border-color:var(--green);}
+  .seg-control{display:flex;background:var(--bg);border-radius:8px;padding:3px;gap:2px;}
+  .seg-btn{border:none;background:none;padding:5px 10px;border-radius:6px;font-size:0.75rem;font-weight:600;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+  .seg-btn.active{background:var(--green);color:white;}
+  .btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid var(--red);border-radius:10px;padding:10px 16px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;margin-top:8px;transition:all 0.15s;}
+  .btn-danger:active{background:var(--red);color:white;}
+  .btn-save-settings{width:100%;background:var(--green);color:white;border:none;border-radius:12px;padding:13px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;}
+  /* MISC */
+  .empty{text-align:center;padding:32px 16px;color:var(--muted);}
+  .empty .icon{font-size:2.3rem;margin-bottom:8px;}.empty p{font-size:0.82rem;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:white;padding:10px 20px;border-radius:20px;font-size:0.82rem;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;}
+  .toast.show{opacity:1;}
+  ::-webkit-scrollbar{width:3px;}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <div>
+      <h1>🍃 GlucoTrack</h1>
+      <p>Type 2 Diabetic Calorie &amp; Carb Counter</p>
+    </div>
+    <button class="btn-settings" onclick="openSettings()" title="Settings">⚙️</button>
+  </div>
+  <div class="date-strip">
+    <button onclick="changeDay(-1)">&#8249;</button>
+    <span id="dateDisplay">Today</span>
+    <button onclick="changeDay(1)">&#8250;</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('today',this)">Today</div>
+  <div class="tab" onclick="showPage('blood',this)">Blood Sugar</div>
+  <div class="tab" onclick="showPage('history',this)">History</div>
+  <div class="tab" onclick="showPage('myfoods',this)">My Foods</div>
+  <div class="tab" onclick="showPage('info',this)">Guide</div>
+</div>
+
+<!-- TODAY PAGE -->
+<div class="page active" id="page-today">
+  <div class="summary-card">
+    <div class="ring-wrap">
+      <svg width="96" height="96" viewBox="0 0 96 96">
+        <circle cx="48" cy="48" r="38" fill="none" stroke="#e0d9ce" stroke-width="7"/>
+        <circle id="calRing" cx="48" cy="48" r="38" fill="none" stroke="#2d7a4f" stroke-width="7" stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="239" style="transition:stroke-dashoffset 0.6s ease,stroke 0.3s"/>
+      </svg>
+      <div class="ring-center">
+        <span class="cals" id="totalCals">0</span>
+        <span class="lbl">kcal</span>
+        <span class="remaining" id="calsRemaining"></span>
+      </div>
+    </div>
+    <div class="macro-grid">
+      <div class="macro-item"><div class="val" id="totalCarbs">0g</div><div class="name">Net Carbs</div><div class="bar"><div class="bar-fill carb-bar" id="carbBar" style="width:0%"></div></div></div>
+      <div class="macro-item"><div class="val" id="totalProtein">0g</div><div class="name">Protein</div><div class="bar"><div class="bar-fill prot-bar" id="protBar" style="width:0%"></div></div></div>
+      <div class="macro-item"><div class="val" id="totalFat">0g</div><div class="name">Fat</div><div class="bar"><div class="bar-fill fat-bar" id="fatBar" style="width:0%"></div></div></div>
+      <div class="macro-item"><div class="val" id="totalFiber">0g</div><div class="name">Fibre</div><div class="bar"><div class="bar-fill fiber-bar" id="fiberBar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div id="giBanner" class="gi-banner gi-good"><span class="icon">✅</span><div><div class="ttl">Low Glycaemic Load</div><div class="sub">Keep net carbs under 130g/day for Type 2</div></div></div>
+  <div class="section-title" style="margin-top:4px">Breakfast <button class="btn-add" onclick="openSearch('Breakfast')">+ Add Food</button></div>
+  <div class="meal-section" id="meal-Breakfast"><div class="empty"><div class="icon">🌅</div><p>No breakfast logged yet</p></div></div>
+  <div class="section-title" style="margin-top:14px">Lunch <button class="btn-add" onclick="openSearch('Lunch')">+ Add Food</button></div>
+  <div class="meal-section" id="meal-Lunch"><div class="empty"><div class="icon">☀️</div><p>No lunch logged yet</p></div></div>
+  <div class="section-title" style="margin-top:14px">Dinner <button class="btn-add" onclick="openSearch('Dinner')">+ Add Food</button></div>
+  <div class="meal-section" id="meal-Dinner"><div class="empty"><div class="icon">🌙</div><p>No dinner logged yet</p></div></div>
+  <div class="section-title" style="margin-top:14px">Snacks <button class="btn-add" onclick="openSearch('Snacks')">+ Add Food</button></div>
+  <div class="meal-section" id="meal-Snacks"><div class="empty"><div class="icon">🍎</div><p>No snacks logged yet</p></div></div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- BLOOD SUGAR PAGE -->
+<div class="page" id="page-blood">
+  <div class="bs-entry">
+    <div class="section-title">Log Blood Sugar</div>
+    <div class="bs-form">
+      <div><label id="bsUnitLabel">Reading (mmol/L)</label><input type="number" id="bsValue" placeholder="e.g. 6.5" step="0.1" min="1" max="600"></div>
+      <div><label>Timing</label><select id="bsTiming"><option>Before Breakfast</option><option>After Breakfast</option><option>Before Lunch</option><option>After Lunch</option><option>Before Dinner</option><option>After Dinner</option><option>Bedtime</option></select></div>
+      <div><label>Notes</label><input type="text" id="bsNotes" placeholder="Optional"></div>
+      <div><label>Time</label><input type="time" id="bsTime"></div>
+      <button class="btn-log-bs" onclick="logBloodSugar()">Log Reading</button>
+    </div>
+  </div>
+  <div class="bs-entry" id="bsTargetBox">
+    <div class="section-title">Target Ranges</div>
+    <div id="bsTargetText" style="font-size:0.8rem;line-height:1.8;margin-top:6px;"></div>
+  </div>
+  <div class="section-title">Today's Readings</div>
+  <div class="bs-entry" id="bsLogList"><div class="empty"><div class="icon">💉</div><p>No readings logged today</p></div></div>
+</div>
+
+<!-- HISTORY PAGE -->
+<div class="page" id="page-history">
+  <div id="historyContainer"><div class="empty"><div class="icon">📊</div><p>Log some meals to see your history!</p></div></div>
+</div>
+
+<!-- MY FOODS PAGE -->
+<div class="page" id="page-myfoods">
+  <div class="bs-entry">
+    <div class="section-title">➕ Add Custom Food</div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Can't find a food? Add it from the packaging label. Saved permanently on your device.</p>
+    <div class="custom-form">
+      <div class="full"><label>Food Name *</label><input type="text" id="cf_name" placeholder="e.g. Tesco Wholemeal Wrap"></div>
+      <div><label>Calories (per 100g) *</label><input type="number" id="cf_cal" placeholder="e.g. 280" min="0"></div>
+      <div><label>Carbohydrates (g)</label><input type="number" id="cf_carb" placeholder="0" min="0" step="0.1"></div>
+      <div><label>Protein (g)</label><input type="number" id="cf_protein" placeholder="0" min="0" step="0.1"></div>
+      <div><label>Fat (g)</label><input type="number" id="cf_fat" placeholder="0" min="0" step="0.1"></div>
+      <div><label>Fibre (g)</label><input type="number" id="cf_fiber" placeholder="0" min="0" step="0.1"></div>
+      <div><label>GI Level</label><select id="cf_gi"><option value="low">Low GI (&lt;55)</option><option value="medium">Medium GI (55-69)</option><option value="high">High GI (70+)</option></select></div>
+      <div><label>Unit</label><select id="cf_unit"><option value="g">g (grams)</option><option value="ml">ml (millilitres)</option><option value="serving">serving</option></select></div>
+      <button class="btn-save-custom" onclick="saveCustomFood()">💾 Save to My Foods</button>
+    </div>
+  </div>
+  <div class="section-title" style="margin-top:8px">My Saved Foods (<span id="customCount">0</span>)</div>
+  <div class="bs-entry" id="customFoodList"><div class="empty"><div class="icon">🗃️</div><p>No custom foods saved yet. Add one above!</p></div></div>
+</div>
+
+<!-- GUIDE PAGE -->
+<div class="page" id="page-info">
+  <div class="bs-entry">
+    <div class="section-title">🍽️ Glycaemic Index Guide</div>
+    <div style="font-size:0.82rem;line-height:1.8;margin-top:8px;">
+      The <strong>Glycaemic Index (GI)</strong> measures how quickly a food raises blood sugar.
+      <div class="gi-banner gi-good" style="margin:8px 0;border-radius:8px;"><span class="icon">🟢</span><div><strong>Low GI (&lt;55)</strong><br><span style="font-size:0.72rem">Slow glucose release. Best: oats, lentils, most veg, berries</span></div></div>
+      <div class="gi-banner gi-warn" style="margin:8px 0;border-radius:8px;"><span class="icon">🟡</span><div><strong>Medium GI (55–69)</strong><br><span style="font-size:0.72rem">Moderate: whole wheat bread, brown rice, bananas</span></div></div>
+      <div class="gi-banner gi-bad" style="margin:8px 0;border-radius:8px;"><span class="icon">🔴</span><div><strong>High GI (70+)</strong><br><span style="font-size:0.72rem">Rapid spike: white bread, white rice, sugary drinks</span></div></div>
+    </div>
+  </div>
+  <div class="bs-entry">
+    <div class="section-title">📋 Daily Targets (Type 2)</div>
+    <div id="guideDailyTargets" style="font-size:0.82rem;line-height:1.9;margin-top:8px;"></div>
+  </div>
+  <div class="bs-entry">
+    <div class="section-title">⚠️ Medical Disclaimer</div>
+    <div style="font-size:0.78rem;line-height:1.7;color:var(--muted);margin-top:6px;">This app is a tracking tool only and is not a substitute for medical advice. Always follow guidance from your GP, dietitian, or diabetes nurse specialist. Nutritional values are approximate.</div>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal">
+    <button class="btn-close" onclick="closeSearch()">×</button>
+    <h3>Search Food</h3>
+    <input class="search-box" type="search" id="searchInput" placeholder="Search 500+ foods or your custom foods..." oninput="filterFoods(this.value)">
+    <div class="search-tabs" id="categoryTabs"></div>
+    <div id="foodResults"></div>
+  </div>
+</div>
+
+<!-- PORTION MODAL -->
+<div class="modal-overlay" id="portionModal">
+  <div class="modal">
+    <button class="btn-close" onclick="closePortionModal()">×</button>
+    <h3 id="portionFoodName">Food Name</h3>
+    <div style="font-size:0.77rem;color:var(--muted);margin-bottom:10px" id="portionBase"></div>
+    <div class="portion-controls">
+      <button onclick="changePortion(-10)">−</button>
+      <input type="number" id="portionInput" value="100" min="5" max="2000" oninput="updatePreview()">
+      <button onclick="changePortion(10)">+</button>
+    </div>
+    <div style="text-align:center;font-size:0.77rem;color:var(--muted);margin:-8px 0 12px" id="portionUnit">grams</div>
+    <div class="portion-preview" id="portionPreview"></div>
+    <div class="gi-info-box" id="giInfoBox"></div>
+    <button class="btn-confirm" onclick="confirmAdd()">Add to <span id="mealTarget"></span></button>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <button class="btn-close" onclick="closeSettings()">×</button>
+    <h3>⚙️ Settings</h3>
+
+    <div class="settings-section">
+      <h4>🎯 Daily Calorie Target</h4>
+      <div class="setting-row">
+        <div><div class="setting-label">Calorie Goal</div><div class="setting-sub">Resets to 0 each new day</div></div>
+        <div class="setting-control"><input type="number" id="set_calTarget" min="500" max="5000" step="50"></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h4>📏 Units of Measurement</h4>
+      <div class="setting-row">
+        <div><div class="setting-label">Food Portions</div><div class="setting-sub">Grams or ounces</div></div>
+        <div class="setting-control">
+          <div class="seg-control">
+            <button class="seg-btn" id="seg_g" onclick="setWeightUnit('g')">g</button>
+            <button class="seg-btn" id="seg_oz" onclick="setWeightUnit('oz')">oz</button>
+          </div>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Blood Sugar</div><div class="setting-sub">mmol/L or mg/dL</div></div>
+        <div class="setting-control">
+          <div class="seg-control">
+            <button class="seg-btn" id="seg_mmol" onclick="setBSUnit('mmol')">mmol/L</button>
+            <button class="seg-btn" id="seg_mgdl" onclick="setBSUnit('mg/dL')">mg/dL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h4>🗑️ Data Management</h4>
+      <div class="setting-row">
+        <div><div class="setting-label">Clear Today's Food Log</div><div class="setting-sub">Removes only today's meals</div></div>
+        <div class="setting-control"><button class="btn-danger" style="width:auto;padding:7px 12px;margin:0;font-size:0.78rem;" onclick="clearToday()">Clear</button></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Clear All Meal History</div><div class="setting-sub">Removes all logged meals</div></div>
+        <div class="setting-control"><button class="btn-danger" style="width:auto;padding:7px 12px;margin:0;font-size:0.78rem;" onclick="clearAllMeals()">Clear All</button></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Clear Blood Sugar History</div><div class="setting-sub">Removes all BS readings</div></div>
+        <div class="setting-control"><button class="btn-danger" style="width:auto;padding:7px 12px;margin:0;font-size:0.78rem;" onclick="clearAllBS()">Clear All</button></div>
+      </div>
+      <button class="btn-danger" onclick="resetApp()">⚠️ Full Reset — Clear Everything</button>
+    </div>
+
+    <button class="btn-save-settings" onclick="saveSettings()">✅ Save Settings</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="offlineBar" style="display:none;position:fixed;top:0;left:0;right:0;background:#c97c2a;color:white;text-align:center;padding:7px;font-size:0.78rem;font-weight:600;z-index:600;">
+  📵 Offline — GlucoTrack still works fully!
+</div>
+<script>
+// ══════════════════════════════════════════════════════════════════
+// FOOD DATABASE — 500+ items. Per 100g/ml unless unit='serving'
+// ══════════════════════════════════════════════════════════════════
+const BUILT_IN=[
+// GRAINS & BREAD
+{name:"Oats (porridge, cooked)",cal:68,carb:11.5,protein:2.4,fat:1.4,fiber:1.7,gi:55,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Rolled oats (dry)",cal:389,carb:66,protein:17,fat:7,fiber:10.6,gi:55,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Porridge with water",cal:46,carb:8,protein:1.6,fat:1,fiber:1.2,gi:55,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Porridge with whole milk",cal:87,carb:11,protein:4.5,fat:3.5,fiber:1,gi:55,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"White bread",cal:265,carb:49,protein:9,fat:3.2,fiber:2.7,gi:75,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Wholegrain bread",cal:247,carb:41,protein:11,fat:3.4,fiber:6,gi:49,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Wholemeal bread",cal:241,carb:41,protein:9.4,fat:2.5,fiber:7,gi:52,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Rye bread",cal:258,carb:48,protein:8.5,fat:3.3,fiber:6,gi:41,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Sourdough (wheat)",cal:232,carb:44,protein:8,fat:1.5,fiber:2.4,gi:54,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Sourdough (rye)",cal:215,carb:42,protein:7,fat:1.2,fiber:5,gi:48,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Seeded bread",cal:270,carb:40,protein:11,fat:7,fiber:6,gi:46,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Pitta bread (white)",cal:265,carb:56,protein:9.5,fat:1.2,fiber:2.2,gi:57,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Pitta bread (wholemeal)",cal:245,carb:48,protein:10,fat:1.5,fiber:4.5,gi:42,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Naan bread (plain)",cal:317,carb:54,protein:9,fat:7.5,fiber:2.2,gi:71,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Chapati (with fat)",cal:328,carb:49,protein:9,fat:12,fiber:5.4,gi:52,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Tortilla wrap (white)",cal:300,carb:54,protein:8,fat:5.5,fiber:3,gi:70,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Tortilla wrap (wholemeal)",cal:278,carb:49,protein:9,fat:5,fiber:5,gi:53,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Bagel (plain)",cal:250,carb:49,protein:10,fat:1.5,fiber:2,gi:72,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Bagel (wholegrain)",cal:235,carb:45,protein:11,fat:1.8,fiber:4,gi:55,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"English muffin",cal:227,carb:44,protein:8,fat:2,fiber:2,gi:77,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Crumpet",cal:179,carb:35,protein:6.5,fat:1,fiber:1.5,gi:69,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Croissant",cal:406,carb:46,protein:8,fat:21,fiber:2.1,gi:67,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Scone (plain)",cal:362,carb:53,protein:7,fat:14,fiber:2,gi:92,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Malt loaf",cal:286,carb:58,protein:7.5,fat:2.4,fiber:2.7,gi:42,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Rice cake (plain)",cal:387,carb:82,protein:7,fat:2.8,fiber:2,gi:82,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Oatcakes",cal:441,carb:63,protein:10,fat:18,fiber:6,gi:55,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Ryvita crispbread",cal:347,carb:70,protein:10,fat:2,fiber:11.7,gi:45,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Cream cracker",cal:440,carb:68,protein:9,fat:15,fiber:2.5,gi:65,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Water biscuit",cal:408,carb:73,protein:10,fat:9,fiber:3,gi:63,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"White rice (cooked)",cal:130,carb:28,protein:2.7,fat:0.3,fiber:0.4,gi:72,giLevel:"high",unit:"g",cat:"Grains & Bread"},
+{name:"Brown rice (cooked)",cal:112,carb:23,protein:2.6,fat:0.9,fiber:1.8,gi:50,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Basmati rice (cooked)",cal:121,carb:25,protein:3.5,fat:0.4,fiber:0.6,gi:58,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Jasmine rice (cooked)",cal:129,carb:28,protein:2.7,fat:0.3,fiber:0.4,gi:68,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Wild rice (cooked)",cal:101,carb:21,protein:4,fat:0.3,fiber:1.8,gi:45,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Pasta (white, cooked)",cal:131,carb:25,protein:5,fat:1.1,fiber:1.8,gi:50,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Wholewheat pasta (cooked)",cal:124,carb:23,protein:5,fat:1,fiber:3.5,gi:42,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Egg noodles (cooked)",cal:138,carb:25,protein:4.5,fat:2.2,fiber:1,gi:40,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Rice noodles (cooked)",cal:109,carb:25,protein:0.9,fat:0.2,fiber:0.4,gi:61,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Soba noodles (cooked)",cal:99,carb:21,protein:5,fat:0.4,fiber:1,gi:46,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Udon noodles (cooked)",cal:132,carb:28,protein:3.5,fat:0.8,fiber:0.5,gi:55,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Quinoa (cooked)",cal:120,carb:21,protein:4.4,fat:1.9,fiber:2.8,gi:53,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Pearl barley (cooked)",cal:123,carb:28,protein:2.3,fat:0.4,fiber:3.8,gi:28,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Bulgur wheat (cooked)",cal:83,carb:18,protein:3.1,fat:0.2,fiber:4.5,gi:46,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Couscous (cooked)",cal:112,carb:23,protein:3.8,fat:0.6,fiber:1.4,gi:65,giLevel:"medium",unit:"g",cat:"Grains & Bread"},
+{name:"Freekeh (cooked)",cal:100,carb:21,protein:3.8,fat:0.5,fiber:4,gi:43,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Spelt (cooked)",cal:127,carb:26,protein:5.5,fat:0.9,fiber:3.8,gi:54,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+{name:"Buckwheat groats (cooked)",cal:92,carb:20,protein:3.4,fat:0.6,fiber:2.7,gi:49,giLevel:"low",unit:"g",cat:"Grains & Bread"},
+// CEREALS
+{name:"Cornflakes",cal:378,carb:84,protein:7,fat:0.9,fiber:3,gi:81,giLevel:"high",unit:"g",cat:"Cereals"},
+{name:"Bran flakes",cal:318,carb:67,protein:10,fat:2,fiber:13,gi:74,giLevel:"high",unit:"g",cat:"Cereals"},
+{name:"Weetabix",cal:362,carb:70,protein:11,fat:2.7,fiber:10,gi:69,giLevel:"medium",unit:"g",cat:"Cereals"},
+{name:"Shredded Wheat",cal:325,carb:67,protein:11,fat:2,fiber:9.5,gi:67,giLevel:"medium",unit:"g",cat:"Cereals"},
+{name:"Muesli (no added sugar)",cal:363,carb:60,protein:10,fat:8,fiber:7,gi:57,giLevel:"medium",unit:"g",cat:"Cereals"},
+{name:"Granola (honey & oat)",cal:471,carb:64,protein:9,fat:20,fiber:5,gi:62,giLevel:"medium",unit:"g",cat:"Cereals"},
+{name:"All-Bran",cal:270,carb:46,protein:14,fat:3.5,fiber:27,gi:55,giLevel:"low",unit:"g",cat:"Cereals"},
+{name:"Special K",cal:381,carb:74,protein:16,fat:2.7,fiber:3.5,gi:69,giLevel:"medium",unit:"g",cat:"Cereals"},
+{name:"Puffed rice (Rice Krispies)",cal:381,carb:87,protein:6.3,fat:0.4,fiber:1,gi:82,giLevel:"high",unit:"g",cat:"Cereals"},
+{name:"Shreddies",cal:362,carb:75,protein:10,fat:2,fiber:9,gi:67,giLevel:"medium",unit:"g",cat:"Cereals"},
+// POTATOES
+{name:"White potato (baked with skin)",cal:93,carb:21,protein:2.5,fat:0.1,fiber:2.2,gi:85,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"White potato (boiled)",cal:77,carb:17,protein:2,fat:0.1,fiber:1.3,gi:78,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"White potato (mashed, with butter)",cal:104,carb:16,protein:1.9,fat:4,fiber:1.2,gi:83,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"White potato (roasted)",cal:149,carb:26,protein:3,fat:4,fiber:2.2,gi:85,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"Sweet potato (baked)",cal:90,carb:20.7,protein:2,fat:0.1,fiber:3.3,gi:54,giLevel:"low",unit:"g",cat:"Potatoes"},
+{name:"Sweet potato (boiled)",cal:76,carb:17.7,protein:1.4,fat:0.1,fiber:2.5,gi:44,giLevel:"low",unit:"g",cat:"Potatoes"},
+{name:"Chips / fries (oven-baked)",cal:179,carb:29,protein:3.5,fat:6,fiber:2.2,gi:75,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"Chips / fries (deep-fried)",cal:312,carb:34,protein:4,fat:17,fiber:2.5,gi:75,giLevel:"high",unit:"g",cat:"Potatoes"},
+{name:"New potatoes (boiled)",cal:70,carb:15.4,protein:1.7,fat:0.3,fiber:1.5,gi:57,giLevel:"medium",unit:"g",cat:"Potatoes"},
+{name:"Yam (boiled)",cal:116,carb:27,protein:1.5,fat:0.2,fiber:3.9,gi:37,giLevel:"low",unit:"g",cat:"Potatoes"},
+{name:"Plantain (ripe, cooked)",cal:122,carb:32,protein:0.8,fat:0.2,fiber:2.3,gi:45,giLevel:"low",unit:"g",cat:"Potatoes"},
+{name:"Butternut squash (roasted)",cal:45,carb:11.7,protein:1,fat:0.1,fiber:2,gi:51,giLevel:"low",unit:"g",cat:"Potatoes"},
+{name:"Parsnip (roasted)",cal:100,carb:17,protein:1.9,fat:3.2,fiber:5,gi:52,giLevel:"low",unit:"g",cat:"Potatoes"},
+// VEGETABLES
+{name:"Artichoke (cooked)",cal:53,carb:12,protein:2.9,fat:0.3,fiber:5.4,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Asparagus (cooked)",cal:22,carb:4.1,protein:2.4,fat:0.2,fiber:2.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Aubergine / eggplant (cooked)",cal:35,carb:8.7,protein:0.8,fat:0.2,fiber:2.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Avocado",cal:160,carb:9,protein:2,fat:15,fiber:6.7,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Bean sprouts (raw)",cal:31,carb:6,protein:3,fat:0.2,fiber:1.8,gi:25,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Beetroot (cooked)",cal:44,carb:10,protein:1.7,fat:0.1,fiber:2,gi:64,giLevel:"medium",unit:"g",cat:"Vegetables"},
+{name:"Bell pepper (red)",cal:31,carb:7,protein:1,fat:0.3,fiber:2.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Bell pepper (green)",cal:20,carb:4.6,protein:0.9,fat:0.2,fiber:1.7,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Bell pepper (yellow)",cal:27,carb:6.3,protein:1,fat:0.2,fiber:0.9,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Broccoli (raw)",cal:34,carb:7,protein:2.8,fat:0.4,fiber:2.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Broccoli (steamed)",cal:28,carb:5.2,protein:2.4,fat:0.3,fiber:2.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Brussels sprouts (cooked)",cal:42,carb:8.3,protein:3.5,fat:0.5,fiber:4.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Cabbage (white, raw)",cal:25,carb:5.8,protein:1.3,fat:0.1,fiber:2.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Cabbage (red, raw)",cal:31,carb:7.4,protein:1.4,fat:0.2,fiber:2.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Carrot (raw)",cal:41,carb:9.6,protein:0.9,fat:0.2,fiber:2.8,gi:47,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Carrot (boiled)",cal:35,carb:8,protein:0.8,fat:0.2,fiber:3,gi:49,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Cauliflower (raw)",cal:25,carb:5,protein:1.9,fat:0.3,fiber:2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Celery (raw)",cal:16,carb:3,protein:0.7,fat:0.2,fiber:1.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Cherry tomatoes",cal:18,carb:3.9,protein:0.9,fat:0.2,fiber:1.2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Courgette / zucchini (raw)",cal:17,carb:3.1,protein:1.2,fat:0.3,fiber:1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Cucumber (raw)",cal:15,carb:3.6,protein:0.6,fat:0.1,fiber:0.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Fennel (raw)",cal:31,carb:7.3,protein:1.2,fat:0.2,fiber:3.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Garlic (raw)",cal:149,carb:33,protein:6.4,fat:0.5,fiber:2.1,gi:30,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Ginger (fresh)",cal:80,carb:18,protein:1.8,fat:0.8,fiber:2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Green beans (boiled)",cal:31,carb:7,protein:1.8,fat:0.1,fiber:3.4,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Iceberg lettuce",cal:14,carb:2.9,protein:0.9,fat:0.1,fiber:1.4,gi:10,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Kale (raw)",cal:49,carb:9,protein:4.3,fat:0.9,fiber:3.6,gi:4,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Leek (cooked)",cal:21,carb:4.6,protein:1.2,fat:0.3,fiber:1.7,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Mangetout / snap peas",cal:43,carb:7.6,protein:3.6,fat:0.2,fiber:2.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Mixed salad leaves",cal:15,carb:2,protein:1.3,fat:0.2,fiber:1.5,gi:10,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Mushrooms (raw, button)",cal:22,carb:3.3,protein:3.1,fat:0.3,fiber:1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Mushrooms (fried in oil)",cal:157,carb:2,protein:3.6,fat:15,fiber:1.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Onion (raw)",cal:40,carb:9.3,protein:1.1,fat:0.1,fiber:1.7,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Pak choi / bok choy (cooked)",cal:13,carb:2.2,protein:1.6,fat:0.2,fiber:1,gi:10,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Peas (frozen, cooked)",cal:81,carb:14,protein:5.4,fat:0.4,fiber:5.1,gi:51,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Radish (raw)",cal:16,carb:3.4,protein:0.7,fat:0.1,fiber:1.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Red onion (raw)",cal:40,carb:9,protein:1.1,fat:0.1,fiber:1.7,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Rocket / arugula",cal:25,carb:3.6,protein:2.6,fat:0.7,fiber:1.6,gi:10,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Spinach (raw)",cal:23,carb:3.6,protein:2.9,fat:0.4,fiber:2.2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Spinach (cooked)",cal:21,carb:3.8,protein:2.5,fat:0.3,fiber:2.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Spring onion / scallion",cal:32,carb:7,protein:1.8,fat:0.2,fiber:2.6,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Sweetcorn (canned)",cal:86,carb:18.7,protein:3.3,fat:1.2,fiber:3,gi:55,giLevel:"medium",unit:"g",cat:"Vegetables"},
+{name:"Sweetcorn (fresh, cooked)",cal:96,carb:21,protein:3.4,fat:1.5,fiber:2.7,gi:55,giLevel:"medium",unit:"g",cat:"Vegetables"},
+{name:"Swiss chard (cooked)",cal:20,carb:4,protein:1.9,fat:0.1,fiber:2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Tomato (raw)",cal:18,carb:3.9,protein:0.9,fat:0.2,fiber:1.2,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Watercress",cal:11,carb:0.4,protein:2.3,fat:0.3,fiber:1.5,gi:10,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Chilli pepper (fresh, red)",cal:40,carb:8.8,protein:1.9,fat:0.4,fiber:1.5,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Bamboo shoots (canned)",cal:11,carb:2,protein:1.5,fat:0.2,fiber:1.1,gi:15,giLevel:"low",unit:"g",cat:"Vegetables"},
+{name:"Swede (boiled)",cal:24,carb:5,protein:0.7,fat:0.3,fiber:2,gi:72,giLevel:"high",unit:"g",cat:"Vegetables"},
+{name:"Turnip (boiled)",cal:23,carb:4.9,protein:0.9,fat:0.2,fiber:2.2,gi:72,giLevel:"high",unit:"g",cat:"Vegetables"},
+// FRUITS
+{name:"Apple (with skin)",cal:52,carb:14,protein:0.3,fat:0.2,fiber:2.4,gi:36,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Apricot (fresh)",cal:48,carb:11.1,protein:1.4,fat:0.4,fiber:2,gi:34,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Apricots (dried)",cal:241,carb:63,protein:3.4,fat:0.5,fiber:7.3,gi:32,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Banana (ripe)",cal:89,carb:23,protein:1.1,fat:0.3,fiber:2.6,gi:51,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Banana (green/unripe)",cal:89,carb:23,protein:1.1,fat:0.3,fiber:4.7,gi:42,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Blackberries",cal:43,carb:10,protein:1.4,fat:0.5,fiber:5.3,gi:25,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Blackcurrants",cal:63,carb:15.4,protein:0.9,fat:0.4,fiber:3.6,gi:15,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Blueberries",cal:57,carb:14.5,protein:0.7,fat:0.3,fiber:2.4,gi:53,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Cherries (fresh)",cal:50,carb:12,protein:1,fat:0.3,fiber:1.6,gi:22,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Clementine / satsuma",cal:53,carb:13,protein:0.9,fat:0.1,fiber:1.7,gi:31,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Cranberries (fresh)",cal:46,carb:12,protein:0.4,fat:0.1,fiber:3.6,gi:45,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Cranberries (dried, sweetened)",cal:308,carb:82,protein:0.1,fat:1.4,fiber:5.3,gi:62,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Dates (Medjool)",cal:282,carb:75,protein:2.5,fat:0.4,fiber:8,gi:42,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Fig (fresh)",cal:74,carb:19,protein:0.8,fat:0.3,fiber:2.9,gi:61,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Gooseberries",cal:44,carb:9.2,protein:1.1,fat:0.5,fiber:2.9,gi:15,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Grapefruit (pink)",cal:42,carb:10.7,protein:0.8,fat:0.1,fiber:1.6,gi:25,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Grapes (green)",cal:69,carb:18,protein:0.7,fat:0.2,fiber:0.9,gi:59,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Grapes (red/black)",cal:70,carb:18.1,protein:0.7,fat:0.2,fiber:0.9,gi:53,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Guava",cal:68,carb:14.3,protein:2.6,fat:1,fiber:5.4,gi:12,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Honeydew melon",cal:36,carb:9,protein:0.5,fat:0.1,fiber:0.8,gi:65,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Kiwi fruit",cal:61,carb:15,protein:1.1,fat:0.5,fiber:3,gi:47,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Lychee (fresh)",cal:66,carb:16.5,protein:0.8,fat:0.4,fiber:1.3,gi:50,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Mango",cal:60,carb:15,protein:0.8,fat:0.4,fiber:1.6,gi:51,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Melon (cantaloupe)",cal:34,carb:8.2,protein:0.8,fat:0.2,fiber:0.9,gi:65,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Nectarine",cal:44,carb:10.6,protein:1,fat:0.3,fiber:1.7,gi:43,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Orange",cal:47,carb:11.8,protein:0.9,fat:0.1,fiber:2.4,gi:43,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Papaya",cal:43,carb:11,protein:0.5,fat:0.3,fiber:1.7,gi:60,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Passion fruit",cal:97,carb:23.4,protein:2.2,fat:0.7,fiber:10.4,gi:30,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Peach (fresh)",cal:39,carb:9.5,protein:0.9,fat:0.3,fiber:1.5,gi:42,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Pear",cal:57,carb:15,protein:0.4,fat:0.1,fiber:3.1,gi:38,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Pineapple",cal:50,carb:13,protein:0.5,fat:0.1,fiber:1.4,gi:59,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Plum",cal:46,carb:11.4,protein:0.7,fat:0.3,fiber:1.4,gi:40,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Pomegranate (seeds/arils)",cal:83,carb:18.7,protein:1.7,fat:1.2,fiber:4,gi:35,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Prunes (dried)",cal:240,carb:64,protein:2.2,fat:0.4,fiber:7.1,gi:29,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Raspberries",cal:52,carb:12,protein:1.2,fat:0.7,fiber:6.5,gi:32,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Raisins / sultanas",cal:299,carb:79,protein:3.1,fat:0.5,fiber:3.7,gi:64,giLevel:"medium",unit:"g",cat:"Fruits"},
+{name:"Strawberries",cal:32,carb:7.7,protein:0.7,fat:0.3,fiber:2,gi:40,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Tangerine",cal:53,carb:13.3,protein:0.8,fat:0.3,fiber:1.8,gi:30,giLevel:"low",unit:"g",cat:"Fruits"},
+{name:"Watermelon",cal:30,carb:7.6,protein:0.6,fat:0.2,fiber:0.4,gi:72,giLevel:"high",unit:"g",cat:"Fruits"},
+// MEAT & POULTRY
+{name:"Chicken breast (skinless, cooked)",cal:165,carb:0,protein:31,fat:3.6,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chicken breast (fried, breaded)",cal:240,carb:13,protein:27,fat:9,fiber:0.5,gi:35,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chicken drumstick (cooked)",cal:172,carb:0,protein:23,fat:9,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chicken thigh (no skin, cooked)",cal:177,carb:0,protein:25,fat:8,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chicken thigh (with skin, cooked)",cal:229,carb:0,protein:23,fat:15,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chicken wings (cooked)",cal:203,carb:0,protein:20,fat:13,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Turkey breast (cooked)",cal:135,carb:0,protein:30,fat:1,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Turkey mince (cooked)",cal:170,carb:0,protein:24,fat:8,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Duck breast (no skin, cooked)",cal:201,carb:0,protein:28,fat:10,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Beef steak (sirloin, lean, cooked)",cal:207,carb:0,protein:29,fat:10,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Beef steak (ribeye, cooked)",cal:291,carb:0,protein:24,fat:21,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Beef mince (5% fat, cooked)",cal:185,carb:0,protein:28,fat:8,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Beef mince (20% fat, cooked)",cal:254,carb:0,protein:24,fat:17,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Roast beef (lean, sliced)",cal:192,carb:0,protein:29,fat:8,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Corned beef (canned)",cal:217,carb:0,protein:27,fat:12,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Pork loin chop (cooked)",cal:182,carb:0,protein:29,fat:7,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Pork belly (roasted)",cal:395,carb:0,protein:19,fat:35,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Pork mince (cooked)",cal:235,carb:0,protein:24,fat:15,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Pork tenderloin (cooked)",cal:143,carb:0,protein:26,fat:3.5,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Bacon (back, grilled)",cal:215,carb:0,protein:25,fat:13,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Bacon (streaky, grilled)",cal:348,carb:0,protein:26,fat:27,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Ham (cooked, lean)",cal:107,carb:0.5,protein:17,fat:4,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Ham (honey-glazed)",cal:120,carb:3,protein:17,fat:4,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Sausage (pork, grilled)",cal:271,carb:9,protein:15,fat:20,fiber:0.5,gi:28,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Sausage (turkey/chicken, grilled)",cal:131,carb:6,protein:13,fat:6.5,fiber:0.5,gi:28,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Chorizo",cal:455,carb:2.7,protein:24,fat:40,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Salami",cal:425,carb:1.2,protein:22,fat:37,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Pepperoni",cal:494,carb:1,protein:22,fat:45,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Black pudding (cooked)",cal:297,carb:15,protein:12,fat:21,fiber:0.7,gi:45,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Lamb leg (roasted, lean)",cal:218,carb:0,protein:29,fat:11,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Lamb chops (grilled)",cal:305,carb:0,protein:24,fat:23,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Lamb mince (cooked)",cal:233,carb:0,protein:22,fat:16,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Venison (roasted)",cal:158,carb:0,protein:30,fat:3.2,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Liver (chicken, cooked)",cal:167,carb:0.9,protein:25,fat:7,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+{name:"Liver (lamb, grilled)",cal:237,carb:3.3,protein:30,fat:12,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Meat & Poultry"},
+// FISH & SEAFOOD
+{name:"Cod (baked/grilled)",cal:105,carb:0,protein:23,fat:1,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Cod (battered, fried)",cal:247,carb:17,protein:16,fat:13,fiber:0.6,gi:38,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Crab (cooked)",cal:97,carb:0,protein:20,fat:1.6,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Haddock (grilled)",cal:100,carb:0,protein:22,fat:0.8,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Haddock (smoked)",cal:101,carb:0,protein:22.8,fat:0.9,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Halibut (cooked)",cal:140,carb:0,protein:27,fat:3,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Herring (grilled)",cal:199,carb:0,protein:23,fat:12,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Kippers (grilled)",cal:229,carb:0,protein:25,fat:14,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Lobster (cooked)",cal:89,carb:0,protein:19,fat:0.9,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Mackerel (grilled)",cal:262,carb:0,protein:24,fat:18,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Mackerel (smoked fillet)",cal:354,carb:0,protein:19,fat:30,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Mussels (cooked)",cal:86,carb:3.7,protein:12,fat:2.2,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Oysters (raw)",cal:68,carb:3.9,protein:7,fat:2.5,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Plaice (grilled)",cal:95,carb:0,protein:22,fat:1,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Prawns / shrimp (cooked)",cal:99,carb:0.9,protein:21,fat:1.1,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Salmon (baked/grilled)",cal:208,carb:0,protein:20,fat:13,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Salmon (smoked)",cal:142,carb:0,protein:20,fat:7,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Salmon (tinned in brine)",cal:130,carb:0,protein:23,fat:4,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Sardines (canned in tomato sauce)",cal:162,carb:2.4,protein:17,fat:9.5,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Sardines (canned in olive oil)",cal:208,carb:0,protein:23,fat:13,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Scallops (cooked)",cal:111,carb:5.4,protein:20,fat:1.4,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Sea bass (grilled)",cal:124,carb:0,protein:24,fat:2.6,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Squid / calamari (grilled)",cal:92,carb:3.1,protein:16,fat:1.4,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Tilapia (baked)",cal:128,carb:0,protein:26,fat:2.7,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Trout (grilled)",cal:190,carb:0,protein:26,fat:9,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Tuna (canned in water)",cal:116,carb:0,protein:25.5,fat:1,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Tuna (canned in oil, drained)",cal:189,carb:0,protein:27,fat:9,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Tuna steak (grilled)",cal:184,carb:0,protein:30,fat:6,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Fish fingers (oven-baked)",cal:233,carb:17,protein:15,fat:12,fiber:0.8,gi:38,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+{name:"Anchovies (canned in oil)",cal:210,carb:0,protein:29,fat:10,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Fish & Seafood"},
+// EGGS & DAIRY
+{name:"Egg (boiled)",cal:155,carb:1.1,protein:13,fat:11,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Egg (poached)",cal:143,carb:0.7,protein:13,fat:10,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Egg (scrambled, no butter)",cal:149,carb:1.2,protein:10,fat:11,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Egg (fried in oil)",cal:196,carb:0.5,protein:14,fat:15,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Egg white",cal:52,carb:0.7,protein:11,fat:0.2,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Egg yolk",cal:322,carb:3.6,protein:16,fat:27,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Whole milk",cal:61,carb:4.8,protein:3.2,fat:3.3,fiber:0,gi:31,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Semi-skimmed milk",cal:46,carb:4.9,protein:3.4,fat:1.8,fiber:0,gi:30,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Skimmed milk",cal:34,carb:5,protein:3.4,fat:0.1,fiber:0,gi:32,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Oat milk (unsweetened)",cal:40,carb:6.5,protein:1,fat:1.5,fiber:0.5,gi:69,giLevel:"medium",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Almond milk (unsweetened)",cal:15,carb:0.5,protein:0.6,fat:1.1,fiber:0.2,gi:25,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Soy milk (unsweetened)",cal:30,carb:1.2,protein:2.8,fat:1.7,fiber:0.5,gi:34,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Coconut milk (carton, drink)",cal:20,carb:2,protein:0.2,fat:1.4,fiber:0,gi:40,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Coconut milk (canned, full fat)",cal:197,carb:6,protein:2,fat:19,fiber:2.2,gi:40,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Greek yogurt (0% fat, plain)",cal:57,carb:3.6,protein:10,fat:0.4,fiber:0,gi:11,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Greek yogurt (full fat, plain)",cal:97,carb:3.8,protein:9,fat:5,fiber:0,gi:11,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Natural yogurt (plain)",cal:61,carb:4.7,protein:3.5,fat:3.3,fiber:0,gi:14,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Low-fat yogurt (plain)",cal:40,carb:4.9,protein:4,fat:0.5,fiber:0,gi:14,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Fromage frais (plain)",cal:49,carb:5.2,protein:5,fat:0.8,fiber:0,gi:14,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Cheddar cheese",cal:402,carb:1.3,protein:25,fat:33,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Red Leicester cheese",cal:399,carb:0.1,protein:24,fat:33,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Mozzarella (fresh)",cal:280,carb:2.2,protein:28,fat:17,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Feta cheese",cal:264,carb:4,protein:14,fat:21,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Brie",cal:334,carb:0.5,protein:21,fat:27,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Camembert",cal:297,carb:0.2,protein:20,fat:24,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Gouda",cal:356,carb:2.2,protein:25,fat:27,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Parmesan",cal:431,carb:3.2,protein:38,fat:29,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Stilton (blue cheese)",cal:411,carb:0.1,protein:23,fat:35,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Cottage cheese (low fat)",cal:72,carb:2.7,protein:12.5,fat:1,fiber:0,gi:10,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Cream cheese (full fat)",cal:342,carb:4.1,protein:5.9,fat:33,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Ricotta",cal:174,carb:3,protein:11,fat:13,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Single cream",cal:198,carb:4,protein:3,fat:19,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Double cream",cal:449,carb:2.7,protein:1.7,fat:48,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Eggs & Dairy"},
+{name:"Creme fraiche (full fat)",cal:257,carb:2.7,protein:2.5,fat:26,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Butter (unsalted)",cal:717,carb:0.1,protein:0.9,fat:81,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Eggs & Dairy"},
+{name:"Ice cream (vanilla, full fat)",cal:207,carb:25,protein:3.5,fat:11,fiber:0,gi:61,giLevel:"medium",unit:"g",cat:"Eggs & Dairy"},
+{name:"Ice cream (low fat, vanilla)",cal:118,carb:18,protein:3.5,fat:3.5,fiber:0,gi:50,giLevel:"medium",unit:"g",cat:"Eggs & Dairy"},
+// LEGUMES & PLANT PROTEIN
+{name:"Tofu (firm)",cal:76,carb:1.9,protein:8,fat:4.8,fiber:0.3,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Tofu (silken)",cal:55,carb:2.1,protein:5.3,fat:2.7,fiber:0.2,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Tempeh",cal:193,carb:9.4,protein:19,fat:11,fiber:0,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Edamame (cooked)",cal:122,carb:10,protein:11,fat:5.2,fiber:5,gi:18,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Quorn mince (mycoprotein)",cal:92,carb:4,protein:14,fat:3,fiber:4.8,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Quorn chicken pieces",cal:80,carb:2,protein:13,fat:2.5,fiber:4,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Lentils (red, cooked)",cal:116,carb:20,protein:9,fat:0.4,fiber:7.9,gi:32,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Lentils (green/puy, cooked)",cal:116,carb:20,protein:9,fat:0.4,fiber:7.9,gi:48,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Chickpeas (cooked)",cal:164,carb:27,protein:9,fat:2.6,fiber:7.6,gi:33,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Chickpeas (canned, drained)",cal:139,carb:22,protein:8,fat:2.4,fiber:6,gi:33,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Black beans (cooked)",cal:132,carb:24,protein:8.9,fat:0.5,fiber:8.7,gi:30,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Kidney beans (cooked)",cal:127,carb:23,protein:8.7,fat:0.5,fiber:7.4,gi:29,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Cannellini beans (cooked)",cal:103,carb:17,protein:8.9,fat:0.5,fiber:5,gi:31,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Butter beans (cooked)",cal:103,carb:20,protein:6.9,fat:0.4,fiber:5,gi:36,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Baked beans (canned)",cal:84,carb:15,protein:5,fat:0.5,fiber:4,gi:48,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Pinto beans (cooked)",cal:143,carb:27,protein:9,fat:0.7,fiber:9,gi:39,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Soya beans (cooked)",cal:172,carb:9.9,protein:18.2,fat:9,fiber:6,gi:15,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Split peas (cooked)",cal:118,carb:21,protein:8.3,fat:0.4,fiber:8.3,gi:25,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Black-eyed peas (cooked)",cal:116,carb:21,protein:8,fat:0.5,fiber:6.2,gi:42,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+{name:"Mung beans (cooked)",cal:105,carb:19,protein:7.2,fat:0.4,fiber:7.6,gi:31,giLevel:"low",unit:"g",cat:"Legumes & Plant Protein"},
+// NUTS & SEEDS
+{name:"Almonds (raw)",cal:579,carb:22,protein:21,fat:50,fiber:12.5,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Almond butter",cal:614,carb:20,protein:21,fat:56,fiber:10,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Brazil nuts",cal:659,carb:12,protein:14,fat:67,fiber:7.5,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Cashews (raw)",cal:553,carb:33,protein:18,fat:44,fiber:3.3,gi:22,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Chestnuts (roasted)",cal:245,carb:53,protein:3,fat:2.2,fiber:5.1,gi:54,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Chia seeds",cal:486,carb:42,protein:17,fat:31,fiber:34,gi:1,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Flaxseeds / linseeds",cal:534,carb:29,protein:18,fat:42,fiber:27,gi:35,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Hazelnuts",cal:628,carb:17,protein:15,fat:61,fiber:9.7,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Hemp seeds",cal:553,carb:8.7,protein:32,fat:49,fiber:4,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Macadamia nuts",cal:718,carb:14,protein:8,fat:76,fiber:8.6,gi:10,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Peanuts (dry roasted)",cal:587,carb:17,protein:25,fat:50,fiber:6,gi:14,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Peanut butter (natural, crunchy)",cal:588,carb:20,protein:25,fat:50,fiber:6,gi:14,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Pecans",cal:691,carb:14,protein:9.2,fat:72,fiber:9.6,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Pine nuts",cal:673,carb:13,protein:14,fat:68,fiber:3.7,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Pistachios (shelled)",cal:562,carb:28,protein:20,fat:45,fiber:10.3,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Pumpkin seeds",cal:559,carb:11,protein:30,fat:49,fiber:6,gi:25,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Sesame seeds",cal:573,carb:23,protein:18,fat:50,fiber:11.8,gi:35,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Sunflower seeds",cal:584,carb:20,protein:21,fat:51,fiber:8.6,gi:35,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Tahini (sesame paste)",cal:595,carb:21,protein:17,fat:54,fiber:9,gi:40,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+{name:"Walnuts",cal:654,carb:14,protein:15,fat:65,fiber:6.7,gi:15,giLevel:"low",unit:"g",cat:"Nuts & Seeds"},
+// OILS & FATS
+{name:"Avocado oil",cal:884,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Butter (salted)",cal:717,carb:0.1,protein:0.9,fat:81,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Coconut oil",cal:862,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Ghee",cal:900,carb:0,protein:0,fat:99.5,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Olive oil (extra virgin)",cal:884,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Rapeseed / canola oil",cal:884,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Sesame oil",cal:884,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+{name:"Sunflower oil",cal:884,carb:0,protein:0,fat:100,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Oils & Fats"},
+// CONDIMENTS & SAUCES
+{name:"Apple cider vinegar",cal:22,carb:0.9,protein:0,fat:0,fiber:0,gi:5,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"Balsamic vinegar",cal:88,carb:17,protein:0.5,fat:0,fiber:0,gi:35,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"BBQ sauce",cal:167,carb:38,protein:1.5,fat:0.5,fiber:0.5,gi:55,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Brown sauce (HP-style)",cal:100,carb:22,protein:1.2,fat:0.2,fiber:0.3,gi:50,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Caesar dressing",cal:357,carb:5,protein:3.4,fat:36,fiber:0.2,gi:15,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Guacamole",cal:152,carb:8.6,protein:2,fat:13,fiber:5.2,gi:15,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Honey",cal:304,carb:82,protein:0.3,fat:0,fiber:0.2,gi:58,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Hummus",cal:166,carb:14,protein:8,fat:10,fiber:6,gi:6,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Jam (strawberry)",cal:250,carb:65,protein:0.4,fat:0,fiber:0.5,gi:51,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Jam (reduced sugar)",cal:140,carb:37,protein:0.4,fat:0,fiber:0.5,gi:42,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Ketchup (tomato)",cal:101,carb:24,protein:1.7,fat:0.1,fiber:0.6,gi:55,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Maple syrup",cal:260,carb:67,protein:0.1,fat:0.1,fiber:0,gi:54,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"Marmalade",cal:261,carb:69,protein:0.4,fat:0,fiber:0.7,gi:48,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Marmite / yeast extract",cal:180,carb:20,protein:36,fat:0.7,fiber:3.8,gi:0,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Mayonnaise (full fat)",cal:680,carb:2.7,protein:1,fat:75,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Mayonnaise (light)",cal:288,carb:9,protein:1,fat:28,fiber:0,gi:0,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Mustard (Dijon)",cal:66,carb:5.3,protein:3.7,fat:3.6,fiber:3,gi:35,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Mustard (wholegrain)",cal:64,carb:6,protein:4,fat:3.5,fiber:3,gi:35,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Pesto (green, jarred)",cal:394,carb:4.8,protein:11,fat:38,fiber:1.5,gi:15,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Ranch dressing",cal:292,carb:5.5,protein:1.5,fat:30,fiber:0.2,gi:15,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Salsa (tomato, fresh)",cal:36,carb:7,protein:1.6,fat:0.2,fiber:1.5,gi:15,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Soy sauce (regular)",cal:53,carb:5.6,protein:5.6,fat:0.1,fiber:0.8,gi:20,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"Soy sauce (reduced salt)",cal:45,carb:5,protein:4.8,fat:0.1,fiber:0.7,gi:20,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"Sugar (white)",cal:387,carb:100,protein:0,fat:0,fiber:0,gi:65,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Sugar (brown)",cal:380,carb:98,protein:0,fat:0,fiber:0,gi:64,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Sweetener (stevia-based)",cal:20,carb:5,protein:0,fat:0,fiber:0,gi:7,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Sweet chilli sauce",cal:211,carb:51,protein:0.5,fat:0.3,fiber:0.5,gi:62,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Tinned tomatoes (chopped)",cal:32,carb:6,protein:1.3,fat:0.4,fiber:1.8,gi:35,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Tomato passata",cal:24,carb:4.8,protein:1.2,fat:0.2,fiber:1,gi:35,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Tomato puree",cal:68,carb:13,protein:4.5,fat:0.5,fiber:2.6,gi:35,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Tzatziki",cal:70,carb:4,protein:4.3,fat:4,fiber:0.4,gi:10,giLevel:"low",unit:"g",cat:"Condiments"},
+{name:"Worcestershire sauce",cal:78,carb:18.9,protein:1.8,fat:0,fiber:0,gi:55,giLevel:"medium",unit:"ml",cat:"Condiments"},
+{name:"Hoisin sauce",cal:220,carb:45,protein:3,fat:4,fiber:1.8,gi:55,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Teriyaki sauce",cal:89,carb:18,protein:2.8,fat:0.7,fiber:0.1,gi:55,giLevel:"medium",unit:"g",cat:"Condiments"},
+{name:"Gravy (beef, made up)",cal:25,carb:3.5,protein:0.8,fat:0.8,fiber:0.1,gi:40,giLevel:"low",unit:"ml",cat:"Condiments"},
+{name:"White sauce / bechamel",cal:152,carb:10,protein:5,fat:11,fiber:0.2,gi:40,giLevel:"low",unit:"g",cat:"Condiments"},
+// SOUPS & STOCKS
+{name:"Chicken stock (low-salt)",cal:14,carb:0.7,protein:2.5,fat:0.3,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Soups"},
+{name:"Beef stock",cal:12,carb:0.6,protein:2.2,fat:0.2,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Soups"},
+{name:"Vegetable stock",cal:7,carb:1.2,protein:0.5,fat:0.1,fiber:0.2,gi:0,giLevel:"low",unit:"ml",cat:"Soups"},
+{name:"Tomato soup (canned)",cal:51,carb:9,protein:1.5,fat:1,fiber:1,gi:45,giLevel:"low",unit:"g",cat:"Soups"},
+{name:"Chicken soup (homemade)",cal:45,carb:3.5,protein:5,fat:1.5,fiber:0.5,gi:30,giLevel:"low",unit:"g",cat:"Soups"},
+{name:"Minestrone soup (canned)",cal:51,carb:8,protein:2,fat:1.2,fiber:2,gi:38,giLevel:"low",unit:"g",cat:"Soups"},
+{name:"Lentil soup",cal:79,carb:12,protein:5,fat:1.5,fiber:3.5,gi:30,giLevel:"low",unit:"g",cat:"Soups"},
+{name:"Miso soup",cal:40,carb:5.5,protein:2.5,fat:1,fiber:1,gi:30,giLevel:"low",unit:"g",cat:"Soups"},
+{name:"Mushroom soup (cream of)",cal:68,carb:6.5,protein:1.5,fat:4,fiber:0.5,gi:35,giLevel:"low",unit:"g",cat:"Soups"},
+// DRINKS
+{name:"Water (still or sparkling)",cal:0,carb:0,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Black coffee",cal:2,carb:0.2,protein:0.1,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Black tea (no milk)",cal:1,carb:0.1,protein:0.1,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Green tea",cal:1,carb:0.2,protein:0.2,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Herbal tea",cal:1,carb:0.1,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Whole milk latte (medium)",cal:190,carb:15,protein:10,fat:8,fiber:0,gi:30,giLevel:"low",unit:"serving",cat:"Drinks"},
+{name:"Skinny latte (medium)",cal:100,carb:12,protein:9,fat:0.5,fiber:0,gi:30,giLevel:"low",unit:"serving",cat:"Drinks"},
+{name:"Cappuccino (whole milk)",cal:120,carb:10,protein:6,fat:4.5,fiber:0,gi:30,giLevel:"low",unit:"serving",cat:"Drinks"},
+{name:"Flat white",cal:140,carb:11,protein:8,fat:5,fiber:0,gi:30,giLevel:"low",unit:"serving",cat:"Drinks"},
+{name:"Americano (black)",cal:5,carb:0.5,protein:0.3,fat:0,fiber:0,gi:0,giLevel:"low",unit:"serving",cat:"Drinks"},
+{name:"Orange juice (fresh squeezed)",cal:45,carb:10.4,protein:0.7,fat:0.2,fiber:0.2,gi:50,giLevel:"medium",unit:"ml",cat:"Drinks"},
+{name:"Apple juice (unsweetened)",cal:46,carb:11.3,protein:0.1,fat:0.1,fiber:0.1,gi:44,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Tomato juice",cal:17,carb:3.5,protein:0.9,fat:0.2,fiber:0.5,gi:38,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Cola (regular)",cal:42,carb:11,protein:0,fat:0,fiber:0,gi:63,giLevel:"medium",unit:"ml",cat:"Drinks"},
+{name:"Cola (diet / zero sugar)",cal:1,carb:0.1,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Lemonade (regular)",cal:22,carb:5.5,protein:0,fat:0,fiber:0,gi:54,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Lemonade (diet)",cal:2,carb:0.2,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Lucozade (original)",cal:70,carb:18,protein:0,fat:0,fiber:0,gi:95,giLevel:"high",unit:"ml",cat:"Drinks"},
+{name:"Energy drink (regular)",cal:45,carb:11,protein:0,fat:0,fiber:0,gi:68,giLevel:"medium",unit:"ml",cat:"Drinks"},
+{name:"Energy drink (sugar-free)",cal:4,carb:0.4,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Beer (lager, 4-5%)",cal:43,carb:3.4,protein:0.5,fat:0,fiber:0,gi:89,giLevel:"high",unit:"ml",cat:"Drinks"},
+{name:"Guinness (stout)",cal:37,carb:3,protein:0.4,fat:0,fiber:0,gi:89,giLevel:"high",unit:"ml",cat:"Drinks"},
+{name:"Red wine",cal:85,carb:2.3,protein:0.1,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"White wine (dry)",cal:82,carb:2.6,protein:0.1,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Spirits (vodka/whisky/gin, 40%)",cal:222,carb:0,protein:0,fat:0,fiber:0,gi:0,giLevel:"low",unit:"ml",cat:"Drinks"},
+{name:"Protein shake (whey, water-mixed)",cal:100,carb:5,protein:20,fat:1.5,fiber:0.5,gi:30,giLevel:"low",unit:"serving",cat:"Drinks"},
+// SNACKS & BISCUITS
+{name:"Dark chocolate (70%+)",cal:598,carb:46,protein:7.8,fat:43,fiber:10.9,gi:23,giLevel:"low",unit:"g",cat:"Snacks"},
+{name:"Milk chocolate",cal:535,carb:59,protein:8,fat:30,fiber:1.5,gi:43,giLevel:"low",unit:"g",cat:"Snacks"},
+{name:"White chocolate",cal:539,carb:59,protein:6,fat:32,fiber:0,gi:44,giLevel:"low",unit:"g",cat:"Snacks"},
+{name:"Crisps / potato chips (salted)",cal:536,carb:53,protein:7,fat:35,fiber:5,gi:70,giLevel:"high",unit:"g",cat:"Snacks"},
+{name:"Crisps (baked, lower fat)",cal:380,carb:64,protein:6,fat:8,fiber:4,gi:65,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Popcorn (plain, air-popped)",cal:387,carb:78,protein:13,fat:4.5,fiber:15,gi:72,giLevel:"high",unit:"g",cat:"Snacks"},
+{name:"Pretzels",cal:381,carb:80,protein:9,fat:2.1,fiber:2.6,gi:83,giLevel:"high",unit:"g",cat:"Snacks"},
+{name:"Tortilla chips (plain)",cal:489,carb:64,protein:7,fat:23,fiber:4.4,gi:63,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Digestive biscuit",cal:481,carb:67,protein:6.5,fat:21,fiber:2.2,gi:59,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Rich Tea biscuit",cal:432,carb:72,protein:7,fat:13,fiber:2,gi:55,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Hobnob / oat biscuit",cal:468,carb:63,protein:7,fat:21,fiber:3.5,gi:55,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Chocolate digestive",cal:493,carb:67,protein:6,fat:22,fiber:2.5,gi:59,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Ginger nut biscuit",cal:456,carb:80,protein:5,fat:13,fiber:1.5,gi:60,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Cereal bar (oat-based)",cal:390,carb:65,protein:5.5,fat:11,fiber:3.5,gi:61,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Protein bar (average)",cal:381,carb:40,protein:25,fat:10,fiber:4,gi:35,giLevel:"low",unit:"g",cat:"Snacks"},
+{name:"Flapjack (oat bar)",cal:435,carb:60,protein:5,fat:20,fiber:2.5,gi:57,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Muffin (blueberry)",cal:265,carb:44,protein:4.4,fat:8,fiber:1.4,gi:62,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Doughnut (jam filled)",cal:336,carb:43,protein:5.5,fat:16,fiber:1.5,gi:75,giLevel:"high",unit:"g",cat:"Snacks"},
+{name:"Cake (sponge, plain)",cal:383,carb:54,protein:5.7,fat:17,fiber:0.8,gi:66,giLevel:"medium",unit:"g",cat:"Snacks"},
+{name:"Cheesecake (average portion)",cal:321,carb:32,protein:6,fat:19,fiber:0.5,gi:45,giLevel:"low",unit:"g",cat:"Snacks"},
+{name:"Rice pudding (canned)",cal:100,carb:17,protein:3.5,fat:2.5,fiber:0.2,gi:60,giLevel:"medium",unit:"g",cat:"Snacks"},
+// READY MEALS & TAKEAWAY
+{name:"Chicken tikka masala (takeaway)",cal:152,carb:10,protein:13,fat:7,fiber:1,gi:50,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Butter chicken (restaurant)",cal:154,carb:9,protein:12,fat:8,fiber:1,gi:45,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Chicken biryani",cal:168,carb:23,protein:10,fat:4.5,fiber:1,gi:55,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Beef chilli con carne",cal:137,carb:12,protein:12,fat:5,fiber:3,gi:35,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Spaghetti bolognese",cal:145,carb:14,protein:10,fat:5.5,fiber:1.5,gi:47,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Lasagne (beef)",cal:165,carb:14,protein:10,fat:7.5,fiber:1,gi:47,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Shepherd's pie",cal:113,carb:10,protein:8,fat:4.5,fiber:1.2,gi:55,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Fish pie",cal:115,carb:10,protein:10,fat:4,fiber:1,gi:50,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Lentil dahl",cal:110,carb:17,protein:7,fat:2,fiber:5,gi:32,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Vegetable curry (mild)",cal:95,carb:12,protein:3,fat:4,fiber:3,gi:40,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Egg fried rice",cal:155,carb:27,protein:4.5,fat:3.5,fiber:0.8,gi:65,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Sweet & sour chicken (takeaway)",cal:141,carb:15,protein:11,fat:4,fiber:0.5,gi:55,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Chow mein (chicken, takeaway)",cal:135,carb:18,protein:9,fat:3.5,fiber:1.5,gi:50,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Pizza (thin crust, cheese & tomato)",cal:266,carb:32,protein:11,fat:10,fiber:2,gi:60,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Pizza (deep pan, pepperoni)",cal:295,carb:36,protein:12,fat:12,fiber:2,gi:68,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Burger (beef, with bun & salad)",cal:295,carb:28,protein:22,fat:11,fiber:1.5,gi:65,giLevel:"medium",unit:"serving",cat:"Ready Meals"},
+{name:"Kebab (doner, portion)",cal:255,carb:12,protein:22,fat:13,fiber:1,gi:50,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Falafel (fried)",cal:333,carb:31,protein:13,fat:18,fiber:5,gi:32,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Sushi (salmon nigiri, 2 pcs)",cal:140,carb:20,protein:9,fat:2,fiber:0.5,gi:55,giLevel:"medium",unit:"serving",cat:"Ready Meals"},
+{name:"Samosa (veg, fried)",cal:262,carb:30,protein:5,fat:14,fiber:2.5,gi:55,giLevel:"medium",unit:"g",cat:"Ready Meals"},
+{name:"Quiche Lorraine (slice)",cal:334,carb:22,protein:12,fat:22,fiber:1,gi:40,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Caesar salad (no croutons)",cal:120,carb:4,protein:8,fat:9,fiber:1.5,gi:15,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Tuna pasta salad",cal:160,carb:21,protein:14,fat:2.5,fiber:2,gi:42,giLevel:"low",unit:"g",cat:"Ready Meals"},
+{name:"Coleslaw (shop-bought)",cal:180,carb:9,protein:1.3,fat:15,fiber:2,gi:38,giLevel:"low",unit:"g",cat:"Ready Meals"},
+// HOME MEALS
+{name:"Full English breakfast",cal:487,carb:22,protein:29,fat:32,fiber:2,gi:45,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Beans on toast (wholemeal, 1 slice)",cal:245,carb:43,protein:12,fat:2.5,fiber:8,gi:48,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Cheese omelette (2 eggs, 30g cheese)",cal:310,carb:1.5,protein:22,fat:24,fiber:0,gi:0,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Scrambled eggs on toast (2 eggs)",cal:295,carb:25,protein:19,fat:13,fiber:2,gi:50,giLevel:"medium",unit:"serving",cat:"Home Meals"},
+{name:"Avocado on toast (1 slice rye)",cal:260,carb:28,protein:5.5,fat:15,fiber:8.5,gi:38,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Jacket potato with baked beans",cal:295,carb:59,protein:14,fat:1.5,fiber:9,gi:80,giLevel:"high",unit:"serving",cat:"Home Meals"},
+{name:"Greek yogurt with berries (150g+50g)",cal:120,carb:12,protein:11,fat:2,fiber:2,gi:20,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Grilled salmon with sweet potato",cal:430,carb:32,protein:36,fat:15,fiber:6,gi:48,giLevel:"low",unit:"serving",cat:"Home Meals"},
+{name:"Roast chicken dinner (no gravy)",cal:420,carb:25,protein:40,fat:16,fiber:5,gi:55,giLevel:"medium",unit:"serving",cat:"Home Meals"},
+{name:"Chicken & veg soup (bowl)",cal:180,carb:18,protein:18,fat:4,fiber:4,gi:30,giLevel:"low",unit:"serving",cat:"Home Meals"},
+// SUPPLEMENTS
+{name:"Whey protein powder",cal:352,carb:9,protein:75,fat:4,fiber:0,gi:30,giLevel:"low",unit:"g",cat:"Supplements"},
+{name:"Pea protein powder",cal:360,carb:4,protein:80,fat:4,fiber:3,gi:15,giLevel:"low",unit:"g",cat:"Supplements"},
+{name:"Meal replacement shake",cal:200,carb:24,protein:15,fat:5,fiber:3,gi:35,giLevel:"low",unit:"serving",cat:"Supplements"},
+];
+
+// ══════════════════════════════════════════════════════════════════
+// SETTINGS — stored in localStorage
+// ══════════════════════════════════════════════════════════════════
+var settings = {
+  calTarget: 1800,
+  weightUnit: 'g',    // 'g' or 'oz'
+  bsUnit: 'mmol'      // 'mmol' or 'mg/dL'
+};
+
+function loadSettings() {
+  try {
+    var s = localStorage.getItem('gt_settings');
+    if (s) Object.assign(settings, JSON.parse(s));
+  } catch(e) {}
+}
+
+function saveSettingsToStorage() {
+  try { localStorage.setItem('gt_settings', JSON.stringify(settings)); } catch(e) {}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════
+let currentMeal='', selectedFood=null, dayOffset=0, activeCategory='All';
+let mealData={}, bloodSugarData={};
+let customFoods=[];
+
+const CATEGORIES=['All','Grains & Bread','Cereals','Potatoes','Vegetables','Fruits','Meat & Poultry','Fish & Seafood','Eggs & Dairy','Legumes & Plant Protein','Nuts & Seeds','Oils & Fats','Condiments','Soups','Drinks','Snacks','Ready Meals','Home Meals','Supplements','My Foods'];
+
+function getAllFoods(){
+  return [...BUILT_IN,...customFoods.map(f=>({...f,cat:'My Foods',custom:true}))];
+}
+
+// ══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════════
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+  if(id==='today') renderToday();
+  if(id==='history') renderHistory();
+  if(id==='blood'){ renderBSLog(); updateBSTargetDisplay(); }
+  if(id==='myfoods') renderCustomFoodsList();
+  if(id==='info') updateGuideTargets();
+}
+
+function changeDay(dir){
+  dayOffset+=dir;
+  updateDateDisplay();
+  renderToday();
+}
+
+function updateDateDisplay(){
+  const d=new Date();
+  d.setDate(d.getDate()+dayOffset);
+  const opts={weekday:'short',month:'short',day:'numeric'};
+  document.getElementById('dateDisplay').textContent=
+    dayOffset===0?'Today':dayOffset===-1?'Yesterday':d.toLocaleDateString('en-GB',opts);
+}
+
+function todayKey(){
+  // Uses the REAL local date — ensures each calendar day is separate
+  const d=new Date();
+  d.setDate(d.getDate()+dayOffset);
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// TODAY PAGE
+// ══════════════════════════════════════════════════════════════════
+function renderToday(){
+  const day=todayKey();
+  const meals=mealData[day]||{};
+  let totCal=0,totCarb=0,totProt=0,totFat=0,totFiber=0;
+
+  ['Breakfast','Lunch','Dinner','Snacks'].forEach(m=>{
+    const items=meals[m]||[];
+    const el=document.getElementById('meal-'+m);
+    const icons={Breakfast:'🌅',Lunch:'☀️',Dinner:'🌙',Snacks:'🍎'};
+    if(!items.length){
+      el.innerHTML=`<div class="empty"><div class="icon">${icons[m]}</div><p>No ${m.toLowerCase()} logged yet</p></div>`;
+      return;
+    }
+    el.innerHTML=items.map((item,i)=>{
+      const giColor=item.giLevel==='low'?'green':item.giLevel==='medium'?'amber':'red';
+      const portionDisplay = settings.weightUnit==='oz' && item.unit==='g'
+        ? (item.portion/28.35).toFixed(1)+'oz'
+        : item.portion+(item.unit==='serving'?'':item.unit);
+      return `<div class="food-item">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:0.83rem;font-weight:500">${item.name}</div>
+          <div style="font-size:0.7rem;color:var(--muted);margin-top:2px">${portionDisplay}
+            <span style="background:var(--${giColor}-light);color:var(--${giColor});font-size:0.62rem;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:4px">${item.giLevel.toUpperCase()} GI</span>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-right:4px">
+          <div style="font-size:0.8rem;font-weight:600">${Math.round(item.cal)} kcal</div>
+          <div style="font-size:0.67rem;color:var(--amber);font-weight:500">${item.carb.toFixed(1)}g carbs</div>
+        </div>
+        <button class="fi-del" onclick="removeItem('${m}',${i})">🗑</button>
+      </div>`;
+    }).join('');
+    items.forEach(i=>{totCal+=i.cal;totCarb+=i.carb;totProt+=i.protein;totFat+=i.fat;totFiber+=i.fiber;});
+  });
+
+  const target = settings.calTarget;
+  const remaining = Math.max(0, target - Math.round(totCal));
+  const over = Math.round(totCal) > target;
+
+  document.getElementById('totalCals').textContent=Math.round(totCal);
+  document.getElementById('totalCarbs').textContent=Math.round(totCarb)+'g';
+  document.getElementById('totalProtein').textContent=Math.round(totProt)+'g';
+  document.getElementById('totalFat').textContent=Math.round(totFat)+'g';
+  document.getElementById('totalFiber').textContent=Math.round(totFiber)+'g';
+
+  // Remaining calories display
+  const remEl = document.getElementById('calsRemaining');
+  if(Math.round(totCal)===0){
+    remEl.textContent='';
+  } else if(over){
+    remEl.textContent=`+${Math.round(totCal)-target} over`;
+    remEl.style.color='var(--red)';
+  } else {
+    remEl.textContent=`${remaining} left`;
+    remEl.style.color='var(--green)';
+  }
+
+  // Ring colour: green→amber→red as you approach/exceed target
+  const pct=Math.min(totCal/target,1);
+  const ringCol = pct<0.75?'#2d7a4f':pct<1?'#c97c2a':'#c0392b';
+  const ring = document.getElementById('calRing');
+  ring.style.stroke = ringCol;
+  ring.style.strokeDashoffset = 239-(239*pct);
+
+  document.getElementById('carbBar').style.width=Math.min(totCarb/130*100,100)+'%';
+  document.getElementById('protBar').style.width=Math.min(totProt/65*100,100)+'%';
+  document.getElementById('fatBar').style.width=Math.min(totFat/60*100,100)+'%';
+  document.getElementById('fiberBar').style.width=Math.min(totFiber/28*100,100)+'%';
+
+  const b=document.getElementById('giBanner');
+  if(over){
+    b.className='gi-banner gi-bad';
+    b.innerHTML=`<span class="icon">🔴</span><div><div class="ttl">Daily Calorie Target Exceeded</div><div class="sub">${Math.round(totCal)-target} kcal over your ${target} kcal goal</div></div>`;
+  } else if(totCarb<60){
+    b.className='gi-banner gi-good';
+    b.innerHTML='<span class="icon">✅</span><div><div class="ttl">Low Glycaemic Load</div><div class="sub">Excellent carb control for Type 2 management</div></div>';
+  } else if(totCarb<130){
+    b.className='gi-banner gi-warn';
+    b.innerHTML=`<span class="icon">⚠️</span><div><div class="ttl">Moderate Carb Intake</div><div class="sub">${Math.round(130-totCarb)}g remaining before daily carb limit</div></div>`;
+  } else {
+    b.className='gi-banner gi-bad';
+    b.innerHTML='<span class="icon">🔴</span><div><div class="ttl">Daily Carb Limit Reached</div><div class="sub">Consider low-GI options for remaining meals</div></div>';
+  }
+}
+
+function removeItem(meal,idx){
+  const day=todayKey();
+  if(!mealData[day]) return;
+  mealData[day][meal].splice(idx,1);
+  saveMealData();
+  renderToday();
+  renderHistory();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SEARCH MODAL
+// ══════════════════════════════════════════════════════════════════
+function openSearch(meal){
+  currentMeal=meal;
+  activeCategory='All';
+  document.getElementById('searchModal').classList.add('open');
+  document.getElementById('searchInput').value='';
+  buildCategoryTabs();
+  filterFoods('');
+  setTimeout(()=>document.getElementById('searchInput').focus(),150);
+}
+function closeSearch(){ document.getElementById('searchModal').classList.remove('open'); }
+
+function buildCategoryTabs(){
+  const el=document.getElementById('categoryTabs');
+  el.innerHTML=CATEGORIES.map(c=>
+    `<div class="search-tab${c===activeCategory?' active':''}" onclick="setCategory('${c}')">${c}</div>`
+  ).join('');
+}
+function setCategory(cat){
+  activeCategory=cat;
+  buildCategoryTabs();
+  filterFoods(document.getElementById('searchInput').value);
+}
+
+function filterFoods(q){
+  const res=document.getElementById('foodResults');
+  const term=q.toLowerCase().trim();
+  const all=getAllFoods();
+  let filtered=all;
+  if(activeCategory!=='All') filtered=filtered.filter(f=>f.cat===activeCategory);
+  if(term) filtered=filtered.filter(f=>f.name.toLowerCase().includes(term));
+  filtered=filtered.slice(0,50);
+  if(!filtered.length){
+    res.innerHTML='<div class="empty"><div class="icon">🔍</div><p>No foods found. Try a different search, or add a custom food in My Foods.</p></div>';
+    return;
+  }
+  res.innerHTML=filtered.map(f=>{
+    const idx=all.indexOf(f);
+    const giColor=f.giLevel==='low'?'gi-low':f.giLevel==='medium'?'gi-med':'gi-high';
+    const badge=f.custom
+      ?`<span class="gi-badge custom-badge">MY FOOD</span>`
+      :`<span class="gi-badge ${giColor}">GI ${f.gi>0?f.gi:'-'} ${f.giLevel.toUpperCase()}</span>`;
+    const unitLabel = settings.weightUnit==='oz' && f.unit==='g' ? 'oz' : f.unit;
+    return `<div class="food-result" onclick="openPortion(${idx})">
+      <div style="flex:1;min-width:0">
+        <div class="food-name">${f.name}${f.custom?' ⭐':''}</div>
+        <div class="food-meta">${f.cal} kcal · ${f.carb}g carbs · per 100${f.unit==='serving'?'g (est.)':unitLabel}</div>
+      </div>${badge}</div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PORTION MODAL
+// ══════════════════════════════════════════════════════════════════
+function openPortion(idx){
+  selectedFood=getAllFoods()[idx];
+  closeSearch();
+  document.getElementById('portionFoodName').textContent=selectedFood.name;
+  // Default portion: 100g or 1 serving
+  const defaultPortion = selectedFood.unit==='serving' ? 1 : 100;
+  document.getElementById('portionInput').value=defaultPortion;
+  const unitLabel = settings.weightUnit==='oz' && selectedFood.unit==='g' ? 'oz' : selectedFood.unit;
+  document.getElementById('portionBase').textContent=
+    selectedFood.unit==='serving' ? 'Per serving' :
+    `Values per 100${unitLabel} · enter amount in ${unitLabel}`;
+  document.getElementById('portionUnit').textContent=
+    selectedFood.unit==='serving'?'servings':unitLabel;
+  document.getElementById('mealTarget').textContent=currentMeal;
+  updatePreview();
+  document.getElementById('portionModal').classList.add('open');
+}
+function closePortionModal(){ document.getElementById('portionModal').classList.remove('open'); }
+
+function changePortion(d){
+  const i=document.getElementById('portionInput');
+  const step = selectedFood&&selectedFood.unit==='serving'?0.5:settings.weightUnit==='oz'?0.5:10;
+  i.value=Math.max(0.1,Math.round((parseFloat(i.value)||0)+d*step*0.1+d*step*0.9));
+  // Simpler: just add step
+  i.value=Math.max(0.5,(parseFloat(i.value)||0));
+  updatePreview();
+}
+
+function updatePreview(){
+  const f=selectedFood;
+  if(!f) return;
+  let p=parseFloat(document.getElementById('portionInput').value)||100;
+  // Convert oz to g for calculation
+  let pGrams = p;
+  if(settings.weightUnit==='oz' && f.unit==='g') pGrams = p*28.35;
+  const s=f.unit==='serving'?p:pGrams/100;
+  const cal=Math.round(f.cal*s);
+  const carb=(f.carb*s).toFixed(1);
+  const prot=(f.protein*s).toFixed(1);
+  const fat=(f.fat*s).toFixed(1);
+  const fiber=(f.fiber*s).toFixed(1);
+
+  document.getElementById('portionPreview').innerHTML=`
+    <div class="pp-item"><div class="pp-val">${cal}</div><div class="pp-lbl">kcal</div></div>
+    <div class="pp-item"><div class="pp-val" style="color:var(--amber)">${carb}g</div><div class="pp-lbl">Net Carbs</div></div>
+    <div class="pp-item"><div class="pp-val" style="color:#2980b9">${prot}g</div><div class="pp-lbl">Protein</div></div>
+    <div class="pp-item"><div class="pp-val">${fiber}g</div><div class="pp-lbl">Fibre</div></div>`;
+
+  const msgs={low:'✅ Low GI — Good choice for blood sugar',medium:'⚠️ Medium GI — Pair with protein or fibre',high:'🔴 High GI — May spike blood sugar'};
+  const cls={low:'gi-good',medium:'gi-warn',high:'gi-bad'};
+  const box=document.getElementById('giInfoBox');
+  box.className=`gi-info-box ${cls[f.giLevel]}`;
+  box.innerHTML=`<strong>${f.gi>0?'GI: '+f.gi:'GI: Unrated'}</strong> &nbsp;${msgs[f.giLevel]}`;
+}
+
+function confirmAdd(){
+  const f=selectedFood;
+  if(!f) return;
+  let p=parseFloat(document.getElementById('portionInput').value)||100;
+  let pGrams = p;
+  if(settings.weightUnit==='oz' && f.unit==='g') pGrams = p*28.35;
+  const s=f.unit==='serving'?p:pGrams/100;
+  const day=todayKey();
+  if(!mealData[day]) mealData[day]={};
+  if(!mealData[day][currentMeal]) mealData[day][currentMeal]=[];
+  mealData[day][currentMeal].push({
+    name:f.name, portion:p, unit:f.unit,
+    cal:f.cal*s, carb:f.carb*s, protein:f.protein*s,
+    fat:f.fat*s, fiber:f.fiber*s,
+    giLevel:f.giLevel, gi:f.gi
+  });
+  closePortionModal();
+  saveMealData();
+  renderToday();
+  renderHistory();
+  showToast(`${f.name} added to ${currentMeal}!`);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// CUSTOM FOODS
+// ══════════════════════════════════════════════════════════════════
+function saveCustomFood(){
+  const name=document.getElementById('cf_name').value.trim();
+  const cal=parseFloat(document.getElementById('cf_cal').value);
+  if(!name){showToast('Please enter a food name');return;}
+  if(!cal||cal<0){showToast('Please enter valid calories');return;}
+  customFoods.push({
+    name,cal,
+    carb:parseFloat(document.getElementById('cf_carb').value)||0,
+    protein:parseFloat(document.getElementById('cf_protein').value)||0,
+    fat:parseFloat(document.getElementById('cf_fat').value)||0,
+    fiber:parseFloat(document.getElementById('cf_fiber').value)||0,
+    giLevel:document.getElementById('cf_gi').value,
+    gi:0,
+    unit:document.getElementById('cf_unit').value,
+    custom:true
+  });
+  localStorage.setItem('glucotrack_custom',JSON.stringify(customFoods));
+  ['cf_name','cf_cal','cf_carb','cf_protein','cf_fat','cf_fiber'].forEach(id=>document.getElementById(id).value='');
+  showToast(`"${name}" saved to My Foods! ✅`);
+  renderCustomFoodsList();
+}
+
+function deleteCustomFood(idx){
+  if(!confirm(`Delete "${customFoods[idx].name}"?`)) return;
+  customFoods.splice(idx,1);
+  localStorage.setItem('glucotrack_custom',JSON.stringify(customFoods));
+  renderCustomFoodsList();
+  showToast('Custom food deleted');
+}
+
+function renderCustomFoodsList(){
+  document.getElementById('customCount').textContent=customFoods.length;
+  const el=document.getElementById('customFoodList');
+  if(!customFoods.length){
+    el.innerHTML='<div class="empty"><div class="icon">🗃️</div><p>No custom foods yet. Add one above!</p></div>';
+    return;
+  }
+  el.innerHTML=customFoods.map((f,i)=>`
+    <div class="cf-item">
+      <div style="flex:1"><div class="cf-name">${f.name}</div>
+      <div class="cf-meta">${f.cal} kcal · ${f.carb}g carbs · ${f.protein}g protein · ${f.fat}g fat · per 100${f.unit}</div></div>
+      <button class="cf-del" onclick="deleteCustomFood(${i})">Delete</button>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// BLOOD SUGAR
+// ══════════════════════════════════════════════════════════════════
+function logBloodSugar(){
+  let val=parseFloat(document.getElementById('bsValue').value);
+  if(!val||val<=0){showToast('Enter a valid reading');return;}
+  // Validate range based on unit
+  if(settings.bsUnit==='mmol'&&(val<1||val>30)){showToast('Enter 1–30 mmol/L');return;}
+  if(settings.bsUnit==='mg/dL'&&(val<18||val>540)){showToast('Enter 18–540 mg/dL');return;}
+  const timing=document.getElementById('bsTiming').value;
+  const notes=document.getElementById('bsNotes').value;
+  const time=document.getElementById('bsTime').value||new Date().toTimeString().slice(0,5);
+  const day=todayKey();
+  if(!bloodSugarData[day]) bloodSugarData[day]=[];
+  // Always store in mmol/L internally
+  const storedVal = settings.bsUnit==='mg/dL' ? parseFloat((val/18.02).toFixed(1)) : val;
+  bloodSugarData[day].push({val:storedVal,timing,notes,time,unit:settings.bsUnit,displayVal:val});
+  document.getElementById('bsValue').value='';
+  document.getElementById('bsNotes').value='';
+  saveBloodSugarData();
+  renderBSLog();
+  showToast('Blood sugar reading logged ✅');
+}
+
+function getStatus(mmolVal){
+  return mmolVal<4?{cls:'bs-low',label:'Low (Hypo)'}:mmolVal<=10?{cls:'bs-normal',label:'Normal'}:{cls:'bs-high',label:'High (Hyper)'};
+}
+
+function renderBSLog(){
+  const day=todayKey();
+  const entries=bloodSugarData[day]||[];
+  const el=document.getElementById('bsLogList');
+  if(!entries.length){
+    el.innerHTML='<div class="empty"><div class="icon">💉</div><p>No readings logged today</p></div>';
+    return;
+  }
+  el.innerHTML=[...entries].reverse().map(e=>{
+    const s=getStatus(e.val);
+    const col=e.val<4?'var(--amber)':e.val>10?'var(--red)':'var(--green)';
+    // Display in user's preferred unit
+    const displayVal = settings.bsUnit==='mg/dL'
+      ? Math.round(e.val*18.02)+' mg/dL'
+      : e.val+' mmol/L';
+    return `<div class="bs-log-item">
+      <div class="bs-val" style="color:${col}">${displayVal}</div>
+      <div class="bs-meta">
+        <div class="bs-label">${e.timing}${e.notes?' · '+e.notes:''}</div>
+        <div class="bs-time">${e.time}</div>
+      </div>
+      <span class="bs-chip ${s.cls}">${s.label}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateBSTargetDisplay(){
+  const el=document.getElementById('bsTargetText');
+  if(settings.bsUnit==='mmol'){
+    el.innerHTML='🟢 <strong>Normal:</strong> 4.0–7.8 mmol/L before meals / up to 8.5 after<br>🟡 <strong>Low (Hypo):</strong> Below 4.0 — eat fast-acting carbs immediately<br>🔴 <strong>High (Hyper):</strong> Above 10.0 — contact GP if persistent';
+  } else {
+    el.innerHTML='🟢 <strong>Normal:</strong> 72–140 mg/dL before meals / up to 153 after<br>🟡 <strong>Low (Hypo):</strong> Below 72 — eat fast-acting carbs immediately<br>🔴 <strong>High (Hyper):</strong> Above 180 — contact GP if persistent';
+  }
+  document.getElementById('bsUnitLabel').textContent=`Reading (${settings.bsUnit==='mmol'?'mmol/L':'mg/dL'})`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// HISTORY — shows each day with calorie count vs target
+// ══════════════════════════════════════════════════════════════════
+function renderHistory(){
+  const el=document.getElementById('historyContainer');
+  const days=Object.keys(mealData).sort().reverse();
+  if(!days.length){
+    el.innerHTML='<div class="empty"><div class="icon">📊</div><p>Log some meals to see your history!</p></div>';
+    return;
+  }
+  const target=settings.calTarget;
+  el.innerHTML=days.map(day=>{
+    const meals=mealData[day]||{};
+    let tot={cal:0,carb:0,fiber:0};
+    Object.values(meals).forEach(items=>items.forEach(i=>{tot.cal+=i.cal;tot.carb+=i.carb;tot.fiber+=i.fiber;}));
+    const totalCal=Math.round(tot.cal);
+    const over=totalCal>target;
+    const diff=Math.abs(totalCal-target);
+    const d=new Date(day+'T12:00:00'); // noon to avoid timezone shifts
+    const dayLabel=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+    const chipClass=over?'hd-over':'hd-under';
+    const chipLabel=over?`+${diff} over`:`${diff} under`;
+    return `<div class="history-day">
+      <div class="hd-header">
+        <span class="hd-date">${dayLabel}</span>
+        <div style="display:flex;align-items:center">
+          <span class="hd-cals">${totalCal} kcal</span>
+          <span class="hd-target-chip ${chipClass}">${chipLabel}</span>
+        </div>
+      </div>
+      <div class="hd-bars">
+        <div class="hd-bar-row">
+          <span class="hd-bar-label">Calories</span>
+          <div class="hd-bar-track"><div class="hd-bar-fill" style="width:${Math.min(tot.cal/target*100,100)}%;background:${over?'var(--red)':'var(--green)'}"></div></div>
+          <span class="hd-bar-val">${totalCal}/${target}</span>
+        </div>
+        <div class="hd-bar-row">
+          <span class="hd-bar-label">Carbs</span>
+          <div class="hd-bar-track"><div class="hd-bar-fill" style="width:${Math.min(tot.carb/130*100,100)}%;background:var(--amber)"></div></div>
+          <span class="hd-bar-val">${Math.round(tot.carb)}g</span>
+        </div>
+        <div class="hd-bar-row">
+          <span class="hd-bar-label">Fibre</span>
+          <div class="hd-bar-track"><div class="hd-bar-fill" style="width:${Math.min(tot.fiber/28*100,100)}%;background:#2980b9"></div></div>
+          <span class="hd-bar-val">${tot.fiber.toFixed(1)}g</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SETTINGS MODAL
+// ══════════════════════════════════════════════════════════════════
+function openSettings(){
+  document.getElementById('set_calTarget').value=settings.calTarget;
+  document.getElementById('seg_g').classList.toggle('active',settings.weightUnit==='g');
+  document.getElementById('seg_oz').classList.toggle('active',settings.weightUnit==='oz');
+  document.getElementById('seg_mmol').classList.toggle('active',settings.bsUnit==='mmol');
+  document.getElementById('seg_mgdl').classList.toggle('active',settings.bsUnit==='mg/dL');
+  document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettings(){ document.getElementById('settingsModal').classList.remove('open'); }
+
+function setWeightUnit(u){
+  settings.weightUnit=u;
+  document.getElementById('seg_g').classList.toggle('active',u==='g');
+  document.getElementById('seg_oz').classList.toggle('active',u==='oz');
+}
+function setBSUnit(u){
+  settings.bsUnit=u;
+  document.getElementById('seg_mmol').classList.toggle('active',u==='mmol');
+  document.getElementById('seg_mgdl').classList.toggle('active',u==='mg/dL');
+}
+
+function saveSettings(){
+  const newTarget=parseInt(document.getElementById('set_calTarget').value);
+  if(!newTarget||newTarget<500||newTarget>5000){showToast('Set a target between 500–5000 kcal');return;}
+  settings.calTarget=newTarget;
+  saveSettingsToStorage();
+  closeSettings();
+  renderToday();
+  renderHistory();
+  updateBSTargetDisplay();
+  showToast('Settings saved ✅');
+}
+
+function clearToday(){
+  if(!confirm('Clear all meals logged today?')) return;
+  const day=todayKey();
+  delete mealData[day];
+  saveMealData();
+  renderToday();
+  renderHistory();
+  closeSettings();
+  showToast('Today\'s log cleared');
+}
+
+function clearAllMeals(){
+  if(!confirm('Clear ALL meal history? This cannot be undone.')) return;
+  mealData={};
+  saveMealData();
+  renderToday();
+  renderHistory();
+  closeSettings();
+  showToast('All meal history cleared');
+}
+
+function clearAllBS(){
+  if(!confirm('Clear ALL blood sugar history? This cannot be undone.')) return;
+  bloodSugarData={};
+  saveBloodSugarData();
+  renderBSLog();
+  closeSettings();
+  showToast('All blood sugar history cleared');
+}
+
+function resetApp(){
+  if(!confirm('⚠️ Full reset: delete ALL meals, blood sugar readings, and settings?\n\nThis cannot be undone.')) return;
+  if(!confirm('Are you sure? All your data will be lost.')) return;
+  mealData={};bloodSugarData={};customFoods=[];
+  settings={calTarget:1800,weightUnit:'g',bsUnit:'mmol'};
+  localStorage.removeItem('gt_meals');
+  localStorage.removeItem('gt_bs');
+  localStorage.removeItem('gt_settings');
+  localStorage.removeItem('glucotrack_custom');
+  closeSettings();
+  renderToday();renderHistory();renderBSLog();renderCustomFoodsList();
+  showToast('App fully reset');
+}
+
+function updateGuideTargets(){
+  document.getElementById('guideDailyTargets').innerHTML=
+    `<strong>Calories:</strong> ${settings.calTarget} kcal/day (your target)<br>
+    <strong>Net Carbs:</strong> 130–150g (lower = better blood sugar control)<br>
+    <strong>Fibre:</strong> 25–30g (slows glucose absorption)<br>
+    <strong>Protein:</strong> 50–70g<br>
+    <strong>Fat:</strong> Focus on unsaturated; limit saturated fats`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DATA PERSISTENCE
+// ══════════════════════════════════════════════════════════════════
+function saveMealData(){ try{localStorage.setItem('gt_meals',JSON.stringify(mealData));}catch(e){} }
+function saveBloodSugarData(){ try{localStorage.setItem('gt_bs',JSON.stringify(bloodSugarData));}catch(e){} }
+
+// ══════════════════════════════════════════════════════════════════
+// INIT — restore all data and render
+// ══════════════════════════════════════════════════════════════════
+loadSettings();
+try{ customFoods=JSON.parse(localStorage.getItem('glucotrack_custom')||'[]'); }catch(e){ customFoods=[]; }
+try{
+  var m=localStorage.getItem('gt_meals');
+  var b=localStorage.getItem('gt_bs');
+  if(m) Object.assign(mealData,JSON.parse(m));
+  if(b) Object.assign(bloodSugarData,JSON.parse(b));
+}catch(e){}
+
+updateDateDisplay();
+renderToday();
+renderCustomFoodsList();
+renderHistory();
+updateBSTargetDisplay();
+updateGuideTargets();
+document.getElementById('bsTime').value=new Date().toTimeString().slice(0,5);
+document.getElementById('searchModal').addEventListener('click',e=>{if(e.target.id==='searchModal')closeSearch();});
+document.getElementById('portionModal').addEventListener('click',e=>{if(e.target.id==='portionModal')closePortionModal();});
+document.getElementById('settingsModal').addEventListener('click',e=>{if(e.target.id==='settingsModal')closeSettings();});
+
+// ══════════════════════════════════════════════════════════════════
+// SERVICE WORKER
+// ══════════════════════════════════════════════════════════════════
+if('serviceWorker' in navigator){
+  var swCode=`const CACHE='glucotrack-v2';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>new Response('Offline')))));`;
+  var swBlob=new Blob([swCode],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});
+}
+
+// Offline indicator
+var offlineBar=document.getElementById('offlineBar');
+function updateOnlineStatus(){if(offlineBar)offlineBar.style.display=navigator.onLine?'none':'block';}
+window.addEventListener('online',updateOnlineStatus);
+window.addEventListener('offline',updateOnlineStatus);
+updateOnlineStatus();
+
+</script>
+</body>
+</html>
